@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0d10">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="奇门启玄">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="color-scheme" content="dark">
+<title>奇门启玄 · 奇门遁甲入门修行</title>
+<!-- 字体在线时加载，离线不阻塞渲染 -->
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,#2a2210 0%,transparent 60%),linear-gradient(160deg,#131619,#0b0d10 55%,#15110b);background-attachment:fixed;color:#e8e2d3;font-family:'Noto Serif SC','Songti SC','SimSun',serif;padding:18px 16px 70px;-webkit-user-select:none;user-select:none;overflow-x:hidden}
+button,.btn,.ch,.opt,.cell,.tchip,.case-entry,.lesson,.back,.snd,.pmeta,.chip{touch-action:manipulation}
+.btn:active,.opt:active,.tchip:active,.back:active{transform:scale(.97);filter:brightness(1.05)}
+.cell:active{transform:scale(.96)}
+img{-webkit-user-drag:none}
+.wrap{max-width:880px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;border-bottom:1px solid rgba(212,168,75,.25);margin-bottom:22px}
+.brand{font-size:20px;font-weight:900;letter-spacing:4px;color:#d4a84b}
+.lv{display:flex;align-items:center;gap:12px;font-size:13px;color:#c9bda0}
+.snd{cursor:pointer;font-size:18px;user-select:none}
+.bar{width:160px;height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4a84b,#f1d27a);border-radius:3px;transition:.4s}
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;padding:28px;background:url(img/hero.jpg) center/cover no-repeat;margin-bottom:24px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(10,12,14,.95))}
+.hero>*{position:relative}
+.hero h1{font-size:36px;font-weight:900;letter-spacing:6px;color:#f3e9cf;text-shadow:0 2px 20px #000}
+.hero p{margin-top:8px;color:#c9bda0;font-size:15px;max-width:560px;line-height:1.7}
+.hero .gua{font-size:26px;letter-spacing:10px;color:#d4a84b;margin-top:12px;text-shadow:0 0 12px #d4a84b88}
+.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.035);border:1px solid rgba(212,168,75,.28);border-radius:14px;overflow:hidden}
+.ch{cursor:pointer;transition:.25s}
+.ch:hover{transform:translateY(-4px);border-color:#d4a84b;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.cov{height:140px;background-size:cover;background-position:center;position:relative}
+.cov::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(13,16,19,.9))}
+.cov .no{position:absolute;left:14px;top:12px;font-size:11px;color:#d4a84b;letter-spacing:2px;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:999px;z-index:1}
+.c1{background-image:url(img/c1.jpg)}
+.c2{background-image:url(img/c2.jpg)}
+.c3{background-image:url(img/c3.jpg)}
+.c4{background-image:url(img/c4.jpg)}
+.c5{background-image:url(img/c5.jpg)}
+.ic{background-size:cover;background-position:center;border-radius:50%;border:2px solid #d4a84b;box-shadow:0 0 18px rgba(212,168,75,.25)}
+.d_kai{background-image:url(img/d_kai.jpg)}
+.d_xiu{background-image:url(img/d_xiu.jpg)}
+.d_sheng{background-image:url(img/d_sheng.jpg)}
+.d_shang{background-image:url(img/d_shang.jpg)}
+.d_du{background-image:url(img/d_du.jpg)}
+.d_jing{background-image:url(img/d_jing.jpg)}
+.d_si{background-image:url(img/d_si.jpg)}
+.d_jng{background-image:url(img/d_jng.jpg)}
+.s_peng{background-image:url(img/s_peng.jpg)}
+.s_rui{background-image:url(img/s_rui.jpg)}
+.s_chong{background-image:url(img/s_chong.jpg)}
+.s_fu{background-image:url(img/s_fu.jpg)}
+.s_qin{background-image:url(img/s_qin.jpg)}
+.s_xin{background-image:url(img/s_xin.jpg)}
+.s_zhu{background-image:url(img/s_zhu.jpg)}
+.s_ren{background-image:url(img/s_ren.jpg)}
+.s_ying{background-image:url(img/s_ying.jpg)}
+.g_zhifu{background-image:url(img/g_zhifu.jpg)}
+.g_teng{background-image:url(img/g_teng.jpg)}
+.g_taiyin{background-image:url(img/g_taiyin.jpg)}
+.g_liuhe{background-image:url(img/g_liuhe.jpg)}
+.g_baihu{background-image:url(img/g_baihu.jpg)}
+.g_xuanwu{background-image:url(img/g_xuanwu.jpg)}
+.g_jiudi{background-image:url(img/g_jiudi.jpg)}
+.g_jiutian{background-image:url(img/g_jiutian.jpg)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:10px}
+.icard{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.025);cursor:default}
+.icard .ic{width:76px;height:76px}
+.icard b{font-size:14px;color:#f1e6cc}
+.icard small{font-size:11px}
+.icard .big{width:100%;max-width:180px;aspect-ratio:1;border-radius:18px}
+.gallery.big{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.gallery.big .ic{width:100%;height:auto;aspect-ratio:1;border-radius:16px}
+.badge{width:180px;height:180px;border-radius:50%;margin:0 auto 8px;animation:pop .4s}
+.gsec{font-size:15px;color:#d4a84b;letter-spacing:2px;margin:22px 0 4px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px;padding:12px;background:rgba(0,0,0,.28);border-radius:10px}
+.dcard{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);text-align:left}
+.dcard .ic{width:54px;height:54px;flex:none}
+.dcard .ic.txt{display:flex;align-items:center;justify-content:center;font-size:24px;color:#f1e6cc;font-family:serif;border-radius:50%}
+.dcard b{font-size:15px;color:#f1e6cc}
+.dcard small{display:block;font-size:12px;color:#a89b7f;line-height:1.55;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.jx{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;margin-left:6px;vertical-align:middle}
+.pair{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1px solid;font-size:16px;color:#f1e6cc}
+.relbox{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:10px;padding:12px;background:rgba(0,0,0,.28);border-radius:10px;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.relbox .rt{font-size:13px;margin-top:4px}
+.relbox .ps{display:flex;flex-wrap:wrap;gap:6px}
+.ch .body{padding:14px 16px 16px}
+.ch h3{font-size:19px;margin-bottom:6px;color:#f1e6cc}
+.ch p{font-size:13px;color:#a89b7f;line-height:1.6}
+.ch .best{margin-top:10px;font-size:12px;color:#8fbf9f}
+.back{display:inline-block;font-size:14px;color:#d4a84b;cursor:pointer;margin-bottom:14px}
+.back:hover{text-decoration:underline}
+.ct{font-size:28px;font-weight:900;letter-spacing:3px;color:#f3e9cf}
+.cs{color:#a89b7f;font-size:14px;margin:6px 0 18px}
+.sec{font-size:15px;color:#d4a84b;letter-spacing:2px;margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+.sec::after{content:'';flex:1;height:1px;background:rgba(212,168,75,.25)}
+.lesson{border:1px solid rgba(255,255,255,.08);border-left:3px solid #d4a84b;border-radius:10px;padding:12px 14px;margin-bottom:12px;cursor:pointer;background:rgba(255,255,255,.02);transition:.2s}
+.lesson:hover{background:rgba(212,168,75,.06)}
+.lesson .lt{font-size:16px;color:#f1e6cc;display:flex;justify-content:space-between;align-items:center}
+.lesson .lt small{font-size:11px;color:#7d735e}
+.lesson.open .lt small{color:#d4a84b}
+.lesson .lc{display:none;margin-top:10px;font-size:14px;line-height:1.9;color:#c9bda0;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.lesson.open .lc{display:block}
+.vis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:stretch;margin-top:10px;padding:12px;background:rgba(0,0,0,.28);border-radius:10px}
+.vis svg{display:block;margin:0 auto}
+.chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 10px;border-radius:8px;border:1px solid;min-width:46px;gap:2px;line-height:1.2}
+.chip b{font-size:17px;color:#f1e6cc;font-weight:600}
+.chip small{font-size:11px;opacity:.85}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.mini{padding:14px;border-radius:10px;border:1px solid;text-align:center;font-size:14px;line-height:1.7}
+.mini b{font-size:20px;display:block;margin-bottom:4px}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;border:1px solid #d4a84b;background:linear-gradient(90deg,#b8902f,#d4a84b);color:#1a1408;font-weight:700;font-size:16px;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:#d4a84b}
+.btn.sm{padding:8px 18px;font-size:14px}
+.ghead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.ghead .r{font-size:13px;color:#c9bda0;display:flex;align-items:center;gap:12px}
+.combo{color:#f1d27a;font-weight:700;animation:pop .3s}
+@keyframes pop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.prompt{text-align:center;font-size:19px;color:#f3e9cf;margin:6px 0 14px;letter-spacing:1px;line-height:1.6}
+.prompt b{color:#d4a84b;font-size:28px;vertical-align:middle;margin:0 6px}
+.prompt .big{font-size:64px;line-height:1;display:block;margin:6px 0;text-shadow:0 0 24px #d4a84b66}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:400px;margin:0 auto}
+.cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(212,168,75,.35);border-radius:12px;background:rgba(255,255,255,.03);cursor:pointer;font-size:30px;transition:.15s;color:#f1e6cc;gap:2px}
+.cell:hover{background:rgba(212,168,75,.14);transform:scale(1.03)}
+.cell .sub{font-size:11px;color:#9a8f78;font-family:'Noto Sans SC',sans-serif}
+.cell.center{opacity:.3;cursor:default}
+.cell.center:hover{transform:none;background:rgba(255,255,255,.03)}
+.cell.correct{background:rgba(80,200,120,.3);border-color:#5fc87a;animation:pop .4s}
+.cell.wrong{background:rgba(220,80,80,.32);border-color:#e05a5a;animation:shake .35s}
+.cell.dim{opacity:.28;pointer-events:none}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}
+.opt{padding:10px 20px;border-radius:10px;border:1px solid rgba(212,168,75,.4);background:rgba(255,255,255,.03);color:#f1e6cc;font-size:17px;cursor:pointer;font-family:inherit;transition:.15s;min-width:52px}
+.opt:hover{background:rgba(212,168,75,.12)}
+.opt small{display:block;font-size:10px;opacity:.75}
+.opt.done{opacity:.22;pointer-events:none}
+.opt.shake{animation:shake .35s}
+.opt.dim{opacity:.35;pointer-events:none}
+.opt.right{background:rgba(80,200,120,.3);border-color:#5fc87a;opacity:1}
+.opt.wrong{background:rgba(220,80,80,.32);border-color:#e05a5a;opacity:1}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opts.col{flex-direction:column;align-items:stretch;max-width:440px;margin:18px auto 0}
+.qcard{background:rgba(255,255,255,.035);border:1px solid rgba(212,168,75,.3);border-radius:14px;padding:22px;text-align:center}
+.qcard .q{font-size:20px;line-height:1.7;color:#f3e9cf}
+.qcard .q .el{font-size:56px;vertical-align:middle;margin:0 10px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15)}
+.dots i.ok{background:#5fc87a}.dots i.bad{background:#e05a5a}.dots i.cur{background:#d4a84b}
+.feedback{text-align:center;font-size:14px;margin-top:12px;min-height:22px}
+.feedback.good{color:#7fd39a}.feedback.bad{color:#e58080}
+.result{text-align:center;padding:30px 0}
+.result .stars{font-size:44px;color:#d4a84b;letter-spacing:8px}
+.result h2{font-size:28px;margin:14px 0 8px;color:#f3e9cf}
+.result p{color:#c9bda0;font-size:15px}
+.result .row{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.foot{text-align:center;margin-top:30px;font-size:12px;color:#6f6654}
+.foot a{color:#8a7b5c;cursor:pointer;text-decoration:underline}
+#toTop{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,168,75,.5);background:rgba(20,18,14,.86);color:#d4a84b;font-size:19px;line-height:1;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s;z-index:40;font-family:inherit;backdrop-filter:blur(6px)}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:active{transform:scale(.94)}
+/* ===== 随机排盘 · 案例 ===== */
+.case-entry{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 22px;padding:22px 24px;border-radius:16px;border:1px solid rgba(212,168,75,.5);background:linear-gradient(120deg,rgba(212,168,75,.14),rgba(212,168,75,.03) 55%,rgba(79,159,229,.08));cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.case-entry::after{content:'☯';position:absolute;right:16px;bottom:-28px;font-size:120px;color:rgba(212,168,75,.08);pointer-events:none}
+.case-entry:hover{transform:translateY(-2px);border-color:#d4a84b;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.case-entry h2{font-size:21px;color:#f3e9cf;letter-spacing:2px;margin-bottom:6px}
+.case-entry p{font-size:13px;line-height:1.7;color:#b8ab8d;max-width:600px;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.case-entry .btn{flex:none;position:relative;z-index:1}
+.case-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 4px}
+.pan-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.pmeta{padding:7px 10px;border:1px solid rgba(212,168,75,.25);border-radius:9px;background:rgba(0,0,0,.2);font-size:12px;color:#c9bda0;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.pmeta b{color:#f1d27a;font-weight:600}
+.porder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#a89b7f;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;line-height:1.8;padding:10px 12px;border-radius:9px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.05)}
+.porder span{white-space:nowrap;color:#d9c79d}
+.porder i{font-style:normal;color:#6f6654}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:520px;margin:0 auto}
+.pcell{position:relative;min-height:132px;padding:9px 4px 6px;border:1px solid rgba(212,168,75,.28);border-radius:12px;background:rgba(255,255,255,.028);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;overflow:hidden}
+.pcell.center{background:rgba(255,255,255,.015);border-style:dashed}
+.pcell.main{border-color:#d4a84b;box-shadow:inset 0 0 30px rgba(212,168,75,.12),0 0 0 1px rgba(212,168,75,.4)}
+.pcell.aux{border-color:rgba(95,191,127,.45)}
+.pcell .p-god{font-size:11px;color:#d4a84b;line-height:1.2}
+.pcell .p-star{font-size:11px;color:#9ec3e8;line-height:1.2}
+.pcell .p-gan{font-size:16px;color:#f3e9cf;font-weight:700;line-height:1.25;letter-spacing:1px}
+.pcell .p-door{font-size:14px;color:#7fd39a;line-height:1.2}
+.pcell .p-earth{font-size:12px;color:#9a8f78;line-height:1.2}
+.pcell .p-name{font-size:10px;color:#7d735e;line-height:1.2}
+.pcell .ptags{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;margin-top:3px;line-height:1}
+.ptag{font-size:9px;line-height:1;padding:2px 4px;border-radius:4px;background:rgba(0,0,0,.45);border:1px solid;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.ptag.main{color:#f1d27a;border-color:#d4a84b}
+.ptag.aux{color:#8fd39a;border-color:rgba(95,191,127,.55)}
+.ptag.day{color:#9ec3e8;border-color:rgba(79,159,229,.55)}
+.ptag.hour{color:#8fd39a;border-color:rgba(95,191,127,.55)}
+.ptag.value{color:#d8b4fe;border-color:rgba(192,132,252,.55)}
+.ptag.concern{color:#e58080;border-color:rgba(224,90,90,.55)}
+.ptag.empty{color:#9a8f78;border-color:#7d735e}
+.ptag.horse{color:#f0a36b;border-color:rgba(217,138,74,.65)}
+.plegend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:10px 0 4px;font-size:11px;color:#a89b7f;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.plegend .ptag{font-size:10px;padding:3px 5px}
+.case-brief{margin-top:12px;padding:16px 18px;border-radius:14px;border:1px solid rgba(212,168,75,.3);background:linear-gradient(135deg,rgba(212,168,75,.09),rgba(0,0,0,.25));font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.case-brief .k{font-size:11px;letter-spacing:2px;color:#d4a84b}
+.case-brief h3{font-size:20px;margin:6px 0 8px;color:#f3e9cf;font-family:'Noto Serif SC','Songti SC','SimSun',serif}
+.case-brief p{font-size:13.5px;line-height:1.85;color:#c9bda0}
+.case-brief .q{color:#f1d27a;margin-top:5px}
+.case-brief .how{font-size:12px;color:#a89b7f;line-height:1.7;margin-top:8px;padding-top:8px;border-top:1px solid rgba(212,168,75,.14)}
+.theme-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.tchip{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;border:1px solid rgba(212,168,75,.25);background:rgba(255,255,255,.025);color:#c9bda0;font-size:13px;cursor:pointer;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;transition:.2s}
+.tchip:hover{border-color:#d4a84b;color:#f3e9cf}
+.tchip.on{border-color:#d4a84b;background:rgba(212,168,75,.16);color:#f1d27a;font-weight:600}
+.step{margin-top:12px;border:1px solid rgba(255,255,255,.08);border-left:3px solid #d4a84b;border-radius:10px;padding:14px 16px;background:rgba(255,255,255,.022);font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.step.blue{border-left-color:#4f9fe5}
+.step.green{border-left-color:#5fbf7f}
+.step.pink{border-left-color:#c05a8a}
+.step-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:15px;color:#f3e9cf}
+.step-h .sn{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:#d4a84b;color:#1a1408;font-weight:800;font-size:12px;flex:none}
+.step-h b{font-family:'Noto Serif SC','Songti SC','SimSun',serif}
+.step-h .v{margin-left:auto;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid}
+.step p{font-size:13px;line-height:1.9;color:#b8ab8d;margin-top:8px}
+.step .hl{color:#f1d27a}
+.step .warn{color:#e58080}
+.step .ok{color:#8fd39a}
+.step .muted{color:#8a7b5c}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-top:10px}
+.fact{padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.05);font-size:12px;color:#c9bda0;line-height:1.55}
+.fact b{display:block;color:#f1e6cc;font-size:12px;margin-bottom:2px}
+.casetable{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.casetable th,.casetable td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;vertical-align:top;color:#c9bda0;line-height:1.55}
+.casetable th{color:#d4a84b;font-weight:500;white-space:nowrap}
+.casetable td b{color:#f1e6cc;display:block;margin-bottom:2px}
+.casetable tr:last-child td{border-bottom:none}
+.prow{margin-top:8px;padding:9px 11px;border-radius:9px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.05)}
+.prow-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.prow-h b{color:#f1e6cc}
+.prow-h .lab{color:#d4a84b}
+.prow-h .rel{margin-left:auto;color:#c9bda0;font-size:11px}
+.prow-b{font-size:11px;color:#9a8f78;margin-top:3px;line-height:1.6}
+.prow-i{font-size:12px;color:#c9bda0;margin-top:4px;line-height:1.7}
+.disclaimer{margin-top:22px;padding:12px 14px;border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:11px;line-height:1.8;color:#7d735e;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+@media(max-width:560px){.case-entry{flex-direction:column;align-items:flex-start;padding:18px}.case-entry .btn{width:100%;text-align:center}}
+@media(max-width:420px){.pcell{min-height:126px;padding-top:8px}.pcell .p-gan{font-size:14px}.pcell .p-star,.pcell .p-god{font-size:10px}.pcell .p-door{font-size:12px}.pcell .p-earth{font-size:11px}.pcell .p-name{font-size:9px}}
+@media (max-width:520px){.hero h1{font-size:26px}.grid9{max-width:320px}.top{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+<script>
+// ===== 基础数据 =====
+const WU=['木','火','土','金','水'];
+const WX={木:'#5fbf7f',火:'#e5604f',土:'#c9a24a',金:'#cfd3dc',水:'#4f9fe5'};
+const EMO={木:'🌳',火:'🔥',土:'🪨',金:'⚔️',水:'💧'};
+const SHENG={木:'火',火:'土',土:'金',金:'水',水:'木'};
+const KE={木:'土',土:'水',水:'火',火:'金',金:'木'};
+const GAN=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const ZHI=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const GAN_WX={甲:'木',乙:'木',丙:'火',丁:'火',戊:'土',己:'土',庚:'金',辛:'金',壬:'水',癸:'水'};
+const ZHI_WX={子:'水',亥:'水',寅:'木',卯:'木',巳:'火',午:'火',申:'金',酉:'金',丑:'土',辰:'土',未:'土',戌:'土'};
+const ZODIAC={子:'鼠',丑:'牛',寅:'虎',卯:'兔',辰:'龙',巳:'蛇',午:'马',未:'羊',申:'猴',酉:'鸡',戌:'狗',亥:'猪'};
+const GONG={
+ 1:{g:'坎',dir:'北',gua:'☵',wx:'水',star:'天蓬',door:'休门'},
+ 2:{g:'坤',dir:'西南',gua:'☷',wx:'土',star:'天芮',door:'死门'},
+ 3:{g:'震',dir:'东',gua:'☳',wx:'木',star:'天冲',door:'伤门'},
+ 4:{g:'巽',dir:'东南',gua:'☴',wx:'木',star:'天辅',door:'杜门'},
+ 5:{g:'中',dir:'中',gua:'',wx:'土',star:'天禽',door:''},
+ 6:{g:'乾',dir:'西北',gua:'☰',wx:'金',star:'天心',door:'开门'},
+ 7:{g:'兑',dir:'西',gua:'☱',wx:'金',star:'天柱',door:'惊门'},
+ 8:{g:'艮',dir:'东北',gua:'☶',wx:'土',star:'天任',door:'生门'},
+ 9:{g:'离',dir:'南',gua:'☲',wx:'火',star:'天英',door:'景门'}
+};
+const GRID=[[4,9,2],[3,5,7],[8,1,6]];
+const DOOR_JX={休:['吉','#5fc87a'],生:['吉','#5fc87a'],开:['吉','#5fc87a'],死:['凶','#e05a5a'],惊:['凶','#e05a5a'],伤:['凶','#e05a5a'],杜:['平','#d4a84b'],景:['平','#d4a84b']};
+const LEVELS=[[0,'初入奇门'],[80,'略识门道'],[200,'登堂入室'],[400,'融会贯通'],[700,'奇门行者']];
+
+// ===== 图解生成 =====
+function svgGong(size,extra){const s=size/3;let cells='';GRID.forEach((row,ri)=>row.forEach((n,ci)=>{const p=GONG[n];const x=ci*s,y=ri*s;const col=n===5?'#8a7b5c':WX[p.wx];const e=extra?extra[n]:'';cells+=`<rect x="${x+3}" y="${y+3}" width="${s-6}" height="${s-6}" rx="6" fill="${col}22" stroke="${col}" stroke-width="1.2"/><text x="${x+s/2}" y="${y+s*0.4}" text-anchor="middle" font-size="${s*0.3}" fill="#f3e9cf" font-family="serif">${e||p.gua||'中'}</text><text x="${x+s/2}" y="${y+s*0.66}" text-anchor="middle" font-size="${s*0.17}" fill="${col}">${p.g}宫</text><text x="${x+s/2}" y="${y+s*0.86}" text-anchor="middle" font-size="${s*0.14}" fill="#9a8f78">${p.dir}</text>`}));
+ return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="max-width:100%">${cells}</svg>`}
+function svgWx(size){const c=size/2,R=size*0.37;const pos=WU.map((w,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return{x:c+R*Math.cos(a),y:c+R*Math.sin(a)}});
+ const sh=(a,b,r)=>{const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);return{x1:a.x+dx/L*r,y1:a.y+dy/L*r,x2:b.x-dx/L*r,y2:b.y-dy/L*r}};
+ let s='<defs><marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5fbf7f"/></marker><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#e5604f"/></marker></defs>';
+ for(let i=0;i<5;i++){const l=sh(pos[i],pos[(i+1)%5],24);s+=`<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="#5fbf7f" stroke-width="2.2" marker-end="url(#ag)"/>`;
+  const k=sh(pos[i],pos[(i+2)%5],24);s+=`<line x1="${k.x1}" y1="${k.y1}" x2="${k.x2}" y2="${k.y2}" stroke="#e5604f" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ar)"/>`}
+ pos.forEach((p,i)=>{s+=`<circle cx="${p.x}" cy="${p.y}" r="21" fill="${WX[WU[i]]}" stroke="#0b0d10" stroke-width="2"/><text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#0b0d10">${WU[i]}</text>`});
+ return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="max-width:100%">${s}</svg>`}
+const GOD_POS={1:'值符',2:'腾蛇',3:'太阴',4:'六合',6:'白虎',7:'玄武',8:'九地',9:'九天'};
+function svgFull(size){const s=size/3;let cells='';GRID.forEach((row,ri)=>row.forEach((n,ci)=>{const p=GONG[n];const x=ci*s,y=ri*s;const col=n===5?'#8a7b5c':WX[p.wx];
+ cells+=`<rect x="${x+3}" y="${y+3}" width="${s-6}" height="${s-6}" rx="6" fill="${col}18" stroke="${col}" stroke-width="1.4"/>`
+ +`<text x="${x+s/2}" y="${y+s*0.2}" text-anchor="middle" font-size="${s*0.15}" fill="${col}">${p.gua? p.gua+' ':''}${p.g}宫 · ${p.dir}</text>`
+ +`<text x="${x+s/2}" y="${y+s*0.44}" text-anchor="middle" font-size="${s*0.19}" fill="#f3e9cf" font-family="serif">${n===5?p.star+'星':p.star+'星'}</text>`
+ +`<text x="${x+s/2}" y="${y+s*0.66}" text-anchor="middle" font-size="${s*0.19}" fill="#5fbf7f" font-family="serif">${p.door||(p.star==='天禽'?'（寄坤二）':'')}</text>`
+ +`<text x="${x+s/2}" y="${y+s*0.88}" text-anchor="middle" font-size="${s*0.19}" fill="#d4a84b" font-family="serif">${GOD_POS[n]||''}</text>`}));
+ return `<div class="vis"><svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="max-width:100%">${cells}</svg><div style="display:flex;gap:14px;font-size:12px;justify-content:center;margin-top:6px"><span style="color:#f3e9cf">■ 九星</span><span style="color:#5fbf7f">■ 八门</span><span style="color:#d4a84b">■ 八神</span><span style="color:#9a8f78">边框色 = 宫位五行</span></div></div>`}
+function svgPan(size){const c=size/2;const rings=[['神盘 · 八神',110,'#d4a84b'],['人盘 · 八门',86,'#5fbf7f'],['天盘 · 九星',62,'#4f9fe5'],['地盘 · 九宫',38,'#c9a24a']];
+ return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="max-width:100%">${rings.map(r=>`<circle cx="${c}" cy="${c}" r="${r[1]}" fill="${r[2]}18" stroke="${r[2]}" stroke-width="1.5"/>`).join('')}${rings.map(r=>`<text x="${c}" y="${c-r[1]+15}" text-anchor="middle" font-size="12" fill="${r[2]}">${r[0]}</text>`).join('')}</svg>`}
+function chips(items,fn){return `<div class="vis">${items.map(it=>{const r=fn(it);return `<span class="chip" style="border-color:${r[2]};color:${r[2]}"><b>${r[0]}</b><small>${r[1]}</small></span>`}).join('')}</div>`}
+function guaRow(){const order=[1,2,3,4,6,7,8,9];return chips(order,n=>{const p=GONG[n];return[p.gua+' '+p.g,p.dir+' · '+p.wx,WX[p.wx]]})}
+const DOOR_IMG={开:'d_kai',休:'d_xiu',生:'d_sheng',伤:'d_shang',杜:'d_du',景:'d_jing',死:'d_si',惊:'d_jng'};
+const STAR_IMG={天蓬:'s_peng',天芮:'s_rui',天冲:'s_chong',天辅:'s_fu',天禽:'s_qin',天心:'s_xin',天柱:'s_zhu',天任:'s_ren',天英:'s_ying'};
+const GOD_IMG={值符:'g_zhifu',腾蛇:'g_teng',太阴:'g_taiyin',六合:'g_liuhe',白虎:'g_baihu',玄武:'g_xuanwu',九地:'g_jiudi',九天:'g_jiutian'};
+const GOD_DESC={值符:'诸神之首',腾蛇:'虚惊怪异',太阴:'暗中相助',六合:'合作媒合',白虎:'凶猛刚烈',玄武:'欺瞒盗失',九地:'宜守宜藏',九天:'宜动宜进'};
+function doorCards(){const D=[['开','开业·见贵人'],['休','求财·求职'],['生','求医·求财'],['伤','不利出行'],['杜','躲避·防守'],['景','文书·考试'],['死','诸事不宜'],['惊','诸事不宜']];
+ return `<div class="gallery">${D.map(d=>{const j=DOOR_JX[d[0]];return `<div class="icard"><div class="ic ${DOOR_IMG[d[0]]}"></div><b>${d[0]}门</b><small style="color:${j[1]}">${j[0]}</small><small style="color:#a89b7f">${d[1]}</small></div>`}).join('')}</div>`}
+function starCards(){return `<div class="gallery">${[1,2,3,4,5,6,7,8,9].map(n=>{const p=GONG[n];return `<div class="icard"><div class="ic ${STAR_IMG[p.star]}"></div><b>${p.star}星</b><small style="color:${WX[p.wx]}">${p.g}宫 · ${p.wx}</small></div>`}).join('')}</div>`}
+function godCards(){return `<div class="gallery">${Object.keys(GOD_IMG).map(g=>`<div class="icard"><div class="ic ${GOD_IMG[g]}"></div><b>${g}</b><small style="color:#d4a84b">${GOD_DESC[g]}</small></div>`).join('')}</div>`}
+
+// ===== 类象与吉凶 =====
+const GAN_XIANG={甲:'大树、栋梁｜刚直、领导力｜阳木',乙:'花草、藤蔓｜柔韧、艺术｜阴木',丙:'太阳、大火｜光明、热情｜阳火',丁:'灯烛、星火｜文明、细腻｜阴火',戊:'高山、城墙｜稳重、可靠｜阳土',己:'田土、平原｜包容、务实｜阴土',庚:'刀斧、钢铁｜刚毅、果决｜阳金',辛:'珠玉、首饰｜精致、敏感｜阴金',壬:'江河、大海｜流动、智慧｜阳水',癸:'雨露、泉水｜滋润、含蓄｜阴水'};
+const ZHI_XIANG={子:'鼠、夜半之水｜智慧、流动｜子时23–1点',丑:'牛、湿润之土｜勤恳、积蓄｜牛时1–3点',寅:'虎、参天大树｜生发、威猛｜虎时3–5点',卯:'兔、花草之木｜温和、生长｜兔时5–7点',辰:'龙、水岸湿土｜变化、贵人｜龙时7–9点',巳:'蛇、余温之火｜灵巧、善变｜蛇时9–11点',午:'马、烈日之火｜奔腾、急躁｜马时11–13点',未:'羊、田园燥土｜温顺、包容｜羊时13–15点',申:'猴、金属之金｜机敏、肃杀｜猴时15–17点',酉:'鸡、珠玉之金｜锋利、守时｜鸡时17–19点',戌:'狗、火库燥土｜忠诚、守卫｜狗时19–21点',亥:'猪、江河之水｜深沉、富足｜猪时21–23点'};
+const DOOR_INFO={开:['开天门、新开端','开业、求名、见贵人、出行','大吉','#5fc87a'],休:['休养生息、休眠','求财、求职、婚姻、养病','吉','#5fc87a'],生:['生气、生机','求医、求财、建造、种植','大吉','#5fc87a'],伤:['伤害、争斗','不宜出行、谈判；宜捕猎','凶','#e05a5a'],杜:['杜绝、阻塞','躲避、防守、保密；不宜出行','平偏凶','#d4a84b'],景:['景色、文书、火光','考试、文书、宴请、宣传','平','#d4a84b'],死:['死气、结束','丧葬、狩猎；诸事不宜','大凶','#e05a5a'],惊:['惊恐、惊吓','官司、惊吓；不宜决断','凶','#e05a5a']};
+const STAR_INFO={天蓬:['水、盗贼、冒险','胆大、敢于冒险；宜风险之事，不宜正事','大凶','#e05a5a'],天芮:['土、疾病、学习','病星；宜拜师学艺、求医问药，不宜出行','大凶','#e05a5a'],天冲:['木、行动、冲锋','行动力强；宜出征、竞争，不宜静守','小吉','#8fd39a'],天辅:['木、文化、教育','文昌之星；宜考试、求学、教化','大吉','#5fc87a'],天禽:['土、中正、领导','寄坤二宫；宜统御、领导、见贵人','吉','#5fc87a'],天心:['金、医者、领导','天医之星；宜治病、领导、谋略','大吉','#5fc87a'],天柱:['金、破坏、口舌','宜守不宜攻；主口舌、破损','凶','#e05a5a'],天任:['土、稳重、担当','稳重可靠；宜担当、任职、守成','吉','#5fc87a'],天英:['火、文明、急躁','主文明、急躁；宜见官、宣传，不宜饮酒','小凶','#d4a84b']};
+const GOD_INFO={值符:['首领、权威','诸神之首；主领导、贵人，所到之处百恶消散','大吉','#5fc87a'],腾蛇:['虚惊、怪异、缠绕','主虚诈、惊恐、怪梦；事情反反复复','凶','#e05a5a'],太阴:['阴佑、暗中相助','暗中有人相助；宜暗中行事、谈判','吉','#5fc87a'],六合:['合作、婚姻、中介','主合作、婚姻、买卖、中介；宜谈判','吉','#5fc87a'],白虎:['凶猛、打斗、血光','主打斗、伤灾、道路；宜强硬行事','凶','#e05a5a'],玄武:['欺骗、盗窃','主欺骗、盗窃、暗昧；需防小人','凶','#e05a5a'],九地:['稳守、埋伏、长期','宜藏、宜守、宜长期经营，不利急动','吉','#5fc87a'],九天:['高远、进取、张扬','宜动、宜进取、宜出行；不利躲藏','吉','#5fc87a']};
+const CHONG=[['子','午'],['丑','未'],['寅','申'],['卯','酉'],['辰','戌'],['巳','亥']];
+const HAI=[['子','未'],['丑','午'],['寅','巳'],['卯','辰'],['申','亥'],['酉','戌']];
+const XING_PAIRS=[['子','卯'],['寅','巳'],['巳','申'],['寅','申'],['丑','戌'],['戌','未'],['丑','未']];
+const LIUHE=[['子','丑'],['寅','亥'],['卯','戌'],['辰','酉'],['巳','申'],['午','未']];
+const SANHE=[['申','子','辰','水'],['亥','卯','未','木'],['寅','午','戌','火'],['巳','酉','丑','金']];
+const GAN_CHONG=[['甲','庚'],['乙','辛'],['丙','壬'],['丁','癸']];
+function detailCards(imgMap,info,star){return `<div class="dgrid">${Object.keys(info).map(k=>{const v=info[k];const cls=imgMap[k];return `<div class="dcard"><div class="ic ${cls}"></div><div><b>${k}${star?'星':''}<span class="jx" style="background:${v[3]}22;color:${v[3]}">${v[2]}</span></b><small>类象：${v[0]}<br>寓意：${v[1]}</small></div></div>`}).join('')}</div>`}
+function ganXiang(){return `<div class="dgrid">${GAN.map(g=>`<div class="dcard"><div class="ic txt" style="border-color:${WX[GAN_WX[g]]};color:${WX[GAN_WX[g]]}">${g}</div><div><small>${GAN_XIANG[g].split('｜')[0]}<br><span style="color:${WX[GAN_WX[g]]}">${GAN_XIANG[g].split('｜')[2]}</span> · ${GAN_XIANG[g].split('｜')[1]}</small></div></div>`).join('')}</div>`}
+function zhiXiang(){return `<div class="dgrid">${ZHI.map(z=>`<div class="dcard"><div class="ic txt" style="border-color:${WX[ZHI_WX[z]]};color:${WX[ZHI_WX[z]]}">${z}</div><div><small>${ZHI_XIANG[z].split('｜')[0]}<br><span style="color:${WX[ZHI_WX[z]]}">${ZHI_WX[z]}</span> · ${ZHI_XIANG[z].split('｜')[1]}<br><span style="color:#7d735e">${ZHI_XIANG[z].split('｜')[2]}</span></small></div></div>`).join('')}</div>`}
+function relBox(){const g=(t,c,ps,n)=>`<div class="rt" style="color:${c}">${t}${n?`　<small style="color:#7d735e">${n}</small>`:''}</div><div class="ps">${ps.map(p=>`<span class="pair" style="border-color:${c}">${p.join(' ')}</span>`).join('')}</div>`;
+ return `<div class="relbox">${g('六冲（相冲对立，主动荡）','#e05a5a',CHONG,'子午冲、丑未冲……方位相对')}${g('六害（相害，主暗损）','#d98a4a',HAI,'子未害、丑午害……')}${g('三刑（相刑，主刑伤、官非）','#c05a8a',XING_PAIRS,'寅巳申、丑戌未为三刑；子卯相刑；辰午酉亥自刑')}${g('六合（相合，主和谐）','#5fbf7f',LIUHE,'子丑合、寅亥合……')}${g('三合局（三支合化一五行）','#4f9fe5',SANHE.map(s=>[s[0],s[1],s[2]+' → '+s[3]]),'申子辰水局、亥卯未木局、寅午戌火局、巳酉丑金局')}${g('天干四冲（方位相对、五行相克）','#e5604f',GAN_CHONG,'戊己居中无冲')}</div>`}
+const REL={};const addR=(a,b,r)=>{const k=a<b?a+b:b+a;(REL[k]=REL[k]||[]).push(r)};
+CHONG.forEach(p=>addR(p[0],p[1],'六冲'));HAI.forEach(p=>addR(p[0],p[1],'六害'));XING_PAIRS.forEach(p=>addR(p[0],p[1],'三刑'));LIUHE.forEach(p=>addR(p[0],p[1],'六合'));SANHE.forEach(s=>{[[0,1],[0,2],[1,2]].forEach(ij=>addR(s[ij[0]],s[ij[1]],'三合'))});
+
+const CHAPTERS=[
+ {id:'c1',cov:'c1',title:'九宫八卦',sub:'戴九履一，五居中央',game:'g1',desc:'后天八卦落在洛书九宫之中，这是奇门排盘的「地盘」。',lessons:[
+  {t:'洛书九宫',c:'「戴九履一，左三右七，二四为肩，六八为足，五居中央。」九宫图上南下北、左东右西，与常见地图方向相反。数字一至九分居九宫，横竖斜相加皆为十五。',v:()=>svgGong(240)},
+  {t:'后天八卦归宫',c:'坎一宫（北）、坤二宫（西南）、震三宫（东）、巽四宫（东南）、中五宫、乾六宫（西北）、兑七宫（西）、艮八宫（东北）、离九宫（南）。口诀：帝出乎震，齐乎巽，相见乎离，致役乎坤，说言乎兑，战乎乾，劳乎坎，成言乎艮。',v:guaRow},
+  {t:'九宫五行',c:'坎属水、离属火、震与巽属木、乾与兑属金、坤与艮属土，中五宫亦属土。图中的颜色就代表五行。',v:()=>chips([1,2,3,4,5,6,7,8,9],n=>{const p=GONG[n];return[p.g+'宫',p.wx,WX[p.wx]]})},
+  {t:'卦象符号',c:'☰ 乾　☱ 兑　☲ 离　☳ 震　☴ 巽　☵ 坎　☶ 艮　☷ 坤。记忆歌：乾三连，坤六断，震仰盂，艮覆碗，离中虚，坎中满，兑上缺，巽下断。',v:()=>`<div class="vis"><div style="font-size:34px;letter-spacing:10px;color:#f3e9cf;line-height:1.9">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div><div style="font-size:12px;color:#9a8f78;letter-spacing:4px">乾 兑 离 震 巽 坎 艮 坤</div></div>`}
+ ]},
+ {id:'c2',cov:'c2',title:'干支与三奇六仪',sub:'甲隐于六仪，是谓遁甲',game:'g2',desc:'天干地支是奇门的文字，三奇六仪是排盘的基本符号。',lessons:[
+  {t:'十天干',c:'甲、乙、丙、丁、戊、己、庚、辛、壬、癸。阳干：甲、丙、戊、庚、壬；阴干：乙、丁、己、辛、癸。',v:()=>chips(GAN,g=>[g,(GAN.indexOf(g)%2===0?'阳':'阴')+'干 · '+GAN_WX[g],WX[GAN_WX[g]]])},
+  {t:'十二地支',c:'子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥。对应十二时辰：子时23–1点，丑时1–3点……午时11–13点。',v:()=>chips(ZHI,z=>[z,ZODIAC[z]+' · '+ZHI_WX[z],WX[ZHI_WX[z]]])},
+  {t:'干支五行',c:'天干：甲乙木、丙丁火、戊己土、庚辛金、壬癸水。地支：寅卯木、巳午火、申酉金、亥子水、辰戌丑未土。',v:()=>`<div class="vis" style="flex-direction:column;align-items:stretch">${chips(GAN,g=>[g,GAN_WX[g],WX[GAN_WX[g]]])}${chips(ZHI,z=>[z,ZHI_WX[z],WX[ZHI_WX[z]]])}</div>`},
+  {t:'天干类象与寓意',c:'每个天干都有对应的物象和性格。甲为大树、栋梁，刚直而有领导力；乙为花草，柔韧而善艺术；丙为太阳，光明热情；丁为灯烛，文明细腻；戊为高山城墙，稳重可靠；己为田土，包容务实；庚为刀斧钢铁，刚毅果决；辛为珠玉，精致敏感；壬为江河大海，流动有智慧；癸为雨露泉水，滋润而含蓄。奇门断事时，落宫天干常以其类象代表人物、事物。',v:ganXiang},
+  {t:'地支类象与寓意',c:'十二地支各对应生肖、五行与时辰：子鼠智慧，丑牛勤恳，寅虎威猛，卯兔温和，辰龙主变化与贵人，巳蛇灵巧，午马急躁，未羊温顺，申猴机敏，酉鸡锋利守时，戌狗忠诚守卫，亥猪深沉富足。',v:zhiXiang},
+  {t:'地支刑冲合害',c:'冲：方位相对，主动荡、变化；害：相害，主暗损、小人之害；刑：相刑，主刑伤、官非；合：六合、三合，主和谐、相助。奇门格局中，天盘干与地盘干、宫与干之间的刑冲合害，是判断吉凶的重要依据。',v:relBox},
+  {t:'三奇六仪与遁甲',c:'乙、丙、丁为「三奇」，分别称日奇、月奇、星奇；戊、己、庚、辛、壬、癸为「六仪」。甲最尊贵，排盘时隐藏在六仪之下，故称「遁甲」。',v:()=>`<div class="vis" style="flex-direction:column;align-items:stretch"><div class="vis" style="padding:6px;background:none">${chips(['乙','丙','丁'],g=>[g+'奇',g==='乙'?'日奇':g==='丙'?'月奇':'星奇','#d4a84b'])}</div><div class="vis" style="padding:6px;background:none">${chips(['戊','己','庚','辛','壬','癸'],g=>[g,'六仪',WX[GAN_WX[g]]])}</div><div class="vis" style="padding:6px;background:none">${chips([['甲子','戊'],['甲戌','己'],['甲申','庚'],['甲午','辛'],['甲辰','壬'],['甲寅','癸']],p=>[p[0]+' → '+p[1],'六甲遁于六仪','#8fbf9f'])}</div></div>`}
+ ]},
+ {id:'c3',cov:'c3',title:'八门九星八神',sub:'天盘星，人盘门，神盘神',game:'g3',desc:'奇门式盘有四层：地盘九宫、天盘九星、人盘八门、神盘八神。',lessons:[
+  {t:'八门',c:'休、生、伤、杜、景、死、惊、开。开、休、生为三吉门；死、惊、伤为三凶门；杜、景为二平门。',v:doorCards},
+  {t:'九星',c:'天蓬、天芮、天冲、天辅、天禽、天心、天柱、天任、天英，对应九宫。中五宫天禽星通常寄于坤二宫。',v:starCards},
+  {t:'八神',c:'值符、腾蛇、太阴、六合、白虎、玄武、九地、九天。值符为诸神之首，随天盘星而动。',v:godCards},
+  {t:'八门吉凶寓意',c:'八门是人盘，代表人事。开门主开端、开业、见贵人；休门主休养、求财、求职；生门主生机、求医、求财，此三吉门。伤门主伤害争斗；死门主死气、丧葬；惊门主惊恐官司，此三凶门。杜门主躲避防守，景门主文书考试，为二平门。',v:()=>detailCards(DOOR_IMG,DOOR_INFO)},
+  {t:'九星吉凶寓意',c:'九星是天盘，代表天时、性格。天辅星为文昌，利于考试求学；天心星为天医，利于治病与谋略；天任星稳重，利于守成。天蓬星主冒险盗贼，天芮星主疾病，天柱星主口舌破损，天英星主急躁，遇之需谨慎。',v:()=>detailCards(STAR_IMG,STAR_INFO,true)},
+  {t:'八神吉凶寓意',c:'八神是神盘，代表冥冥中的力量。值符为贵人之首，太阴主暗中相助，六合主合作婚姻，九地宜守、九天宜动，皆为吉神。腾蛇主虚惊怪异，白虎主凶猛伤灾，玄武主欺骗盗窃，遇之须防。',v:()=>detailCards(GOD_IMG,GOD_INFO)},
+  {t:'星门神原始宫位',c:'每一宫同时有星、门、神三层：坎一：天蓬星·休门·值符　坤二：天芮星·死门·腾蛇　震三：天冲星·伤门·太阴　巽四：天辅星·杜门·六合　中五：天禽星　乾六：天心星·开门·白虎　兑七：天柱星·惊门·玄武　艮八：天任星·生门·九地　离九：天英星·景门·九天。注意：九星、八门的原始宫位固定；八神随值符转动，图中是值符落坎一宫时的排布。',v:()=>svgFull(360)}
+ ]},
+ {id:'c4',cov:'c4',title:'五行生克',sub:'相生相克，万象之纲',game:'g4',desc:'五行生克是奇门判断吉凶的根本依据，八门、九星、九宫、天干的性质都由五行推出。',lessons:[
+  {t:'相生',c:'木生火、火生土、土生金、金生水、水生木。记法：木烧成火，火化为灰土，土中藏金，金凝为水，水养木。图中绿色实线为相生。',v:()=>svgWx(260)},
+  {t:'相克',c:'木克土、土克水、水克火、火克金、金克木。记法：树木破土、土掩水、水灭火、火熔金、刀伐木。图中红色虚线为相克。',v:()=>svgWx(260)},
+  {t:'八门用途',c:'开门宜开业、面见贵人；休门宜求财、求职；生门宜求医、求财；伤门不利出行；杜门宜躲避、防守；景门宜文书、考试；死门、惊门诸事不宜。',v:doorCards},
+  {t:'八门五行方位',c:'休门属水在北，生门属土在东北，伤门属木在东，杜门属木在东南，景门属火在南，死门属土在西南，惊门属金在西，开门属金在西北。',v:()=>chips([1,8,3,4,9,2,7,6],n=>{const p=GONG[n];return[p.door,p.dir+' · '+p.wx,WX[p.wx]]})}
+ ]},
+ {id:'c5',cov:'c5',title:'综合试炼',sub:'从起局到断局',game:'g5',desc:'把前四课的知识串起来，了解阴阳遁、值符值使与式盘四层。',lessons:[
+  {t:'阳遁与阴遁',c:'冬至后阳气渐生，用「阳遁」；夏至后阴气渐长，用「阴遁」。局数从一至九，共十八局。',v:()=>`<div class="two"><div class="mini" style="border-color:#d4a84b;color:#d4a84b"><b>☀️ 阳遁</b>冬至后 · 顺布六仪<br>阳气渐生</div><div class="mini" style="border-color:#4f9fe5;color:#4f9fe5"><b>🌙 阴遁</b>夏至后 · 逆布六仪<br>阴气渐长</div></div>`},
+  {t:'式盘四层',c:'地盘：九宫与六仪三奇；天盘：九星；人盘：八门；神盘：八神。排局先布地盘，按旬首定值符值使；值符随时干、值使随时支转动天盘与人盘，最后布神盘。',v:()=>svgPan(240)},
+  {t:'值符与值使',c:'值符：旬首所遁六仪在地盘所在宫的星，为九星之首，领八神；值使：该宫原位的门，领八门。值符星随后移到时干的地盘宫，值使门则按“值使随时支”另定落宫。',v:()=>`<div class="two"><div class="mini" style="border-color:#4f9fe5;color:#4f9fe5"><b>★ 值符</b>当值之星<br>统领八神</div><div class="mini" style="border-color:#5fbf7f;color:#5fbf7f"><b>🚪 值使</b>当值之门<br>统领八门</div></div>`},
+  {t:'起局简例',c:'阳遁一局：戊落坎一宫，己、庚、辛、壬、癸、丁、丙、乙依次顺布九宫。这就是地盘。',v:()=>svgGong(300,n=>'戊己庚辛壬癸丁丙乙'[n-1])}
+ ]},
+ {id:'c6',cov:'c1',title:'引导式排盘',sub:'亲手排出你的第一张奇门盘',game:'g8',desc:'给定阴阳遁局数与旬首、时干支，跟着提示一步步把地盘、天盘、人盘、神盘排出来。',lessons:[
+  {t:'排盘四步',c:'第一步布地盘：戊己庚辛壬癸丁丙乙，阳遁顺布（宫位数递增）、阴遁逆布。第二步找值符值使：旬首（甲子、甲戌、甲申、甲午、甲辰、甲寅）遁于某仪之下，该仪地盘所在宫的星为值符、门为值使。第三步转天盘：值符星随时干，移到时干的地盘宫，八星随之顺转，每星带着原宫地盘干。第四步转人盘：值使门按“值使随时支”，从旬首宫起子时，阳遁顺数、阴遁逆数到当前时支（落中五宫寄坤二），再将其余七门顺时针环布；神盘以值符神随值符星落宫，顺布八神。',v:()=>svgPan(240)},
+  {t:'布地盘示例',c:'阳遁一局：戊落坎一宫，顺布己、庚、辛、壬、癸、丁、丙、乙，正好填满九宫。若是阴遁九局，则戊落离九宫逆布。',v:()=>svgGong(300,n=>'戊己庚辛壬癸丁丙乙'[n-1])},
+  {t:'八星八门八神的顺序',c:'转盘时，八星按坎1→艮8→震3→巽4→离9→坤2→兑7→乾6的顺时针顺序排列（天禽寄坤二随天芮）；八门在值使落宫确定后，也按此顺序顺时针环布；八神按值符→腾蛇→太阴→六合→白虎→玄武→九地→九天顺时针排布。',v:()=>svgFull(360)}
+ ]},
+ {id:'c7',cov:'c5',title:'断局入门',sub:'一事一用神，看门看宫断吉凶',game:'g9',desc:'给一张排好的盘和一个生活场景，先选用神门，再找落宫，再按门与宫的生克判断吉凶。',lessons:[
+  {t:'一事一用神',c:'奇门断事，先定「用神」——所问之事对应哪一个门、星或神。求财看生门，考试看景门，求职见贵看开门，求医看生门（天心星为医生），躲避看杜门，讨债捕猎看伤门，婚恋合作看六合（神）。',v:doorCards},
+  {t:'门与宫的生克',c:'门落宫后，比较门与宫的五行：宫生门为吉，门克宫为「门迫」（凶），宫克门为「受制」（小凶），门生宫或比和为平。吉门受迫则吉减，凶门受制则凶减。',v:()=>`<div class="relbox"><div class="ps"><span class="pair" style="border-color:#5fc87a">宫生门 → 吉</span><span class="pair" style="border-color:#e05a5a">门克宫 → 门迫（凶）</span><span class="pair" style="border-color:#d98a4a">宫克门 → 受制（小凶）</span><span class="pair" style="border-color:#9a8f78">门生宫 / 比和 → 平</span></div></div>`},
+  {t:'看盘四步',c:'①定用神：问什么事，找对应的门或星；②找落宫：排好的盘里，用神现在落在哪一宫；③看生克：门与宫、星与宫的五行生克；④看干与神：该宫天盘干与地盘干的关系，以及所临八神是吉是凶。',v:()=>`<div class="two">${[['① 定用神','问事找门','定所问之事对应哪一扇门或哪颗星','#d4a84b'],['② 找落宫','看盘找宫','在排好的盘里找到它现在所在之宫','#4f9fe5'],['③ 看生克','门宫五行','宫生门吉、门克宫迫、宫克门受制','#5fbf7f'],['④ 看干神','天盘地盘','看该宫天地盘干关系与所临八神吉凶','#c05a8a']].map(x=>`<div class="mini" style="border-color:${x[3]};color:${x[3]}"><b>${x[0]}</b><span style="color:#f1e6cc">${x[1]}</span><br>${x[2]}</div>`).join('')}</div>`}
+ ]},
+ {id:'c8',cov:'c3',title:'十种格局',sub:'天地盘干相配，吉格凶格自现',game:'g10',desc:'天盘干与地盘干的组合形成格局。学会认出盘中的吉格凶格，断局才有依据。',lessons:[
+  {t:'格局的原理',c:'天盘干为「客」，代表来者、动的一方；地盘干为「主」，代表守者、静的一方。两者同宫相配，便形成格局。吉格主事情顺利、有贵人相助；凶格主阻碍、破财、离散。断局时先看用神落宫有没有格局，再判断吉凶程度。',v:()=>`<div class="two"><div class="mini" style="border-color:#4f9fe5;color:#4f9fe5"><b>天盘干 = 客</b>九星带着原宫地盘干转动<br>代表动、来者、外部</div><div class="mini" style="border-color:#c9a24a;color:#c9a24a"><b>地盘干 = 主</b>九宫固定不动<br>代表静、守者、内部</div></div>`},
+  {t:'八种干配格局',c:'大吉格：青龙返首（戊加丙）、飞鸟跌穴（丙加戊）。吉格：三奇升殿（乙临震三、丙临离九、丁临兑七）、玉女守门（丁临值使宫）。凶格：白虎猖狂（辛加乙）、青龙逃走（乙加辛）、太白入荧（庚加丙）、荧入太白（丙加庚）。',v:patCards},
+  {t:'伏吟与反吟',c:'伏吟：天盘干与地盘干同宫相同（如天盘戊临地盘戊），主静、主守，宜守不宜攻；反吟：天盘与地盘宫位相冲（如天蓬星临离九宫），主反复、动荡，事情多变。',v:()=>`<div class="two"><div class="mini" style="border-color:#9a8f78;color:#c9bda0"><b>伏吟</b>天地盘干相同<br>主静、宜守不宜攻</div><div class="mini" style="border-color:#e05a5a;color:#e58080"><b>反吟</b>星与宫相冲<br>主反复、动荡多变</div></div>`}
+ ]}
+];
+
+const POOL=[
+ {q:'奇门遁甲中的「三奇」是指？',o:['乙、丙、丁','甲、乙、丙','戊、己、庚','壬、癸、甲'],a:0,w:'乙丙丁为三奇，分别称日奇、月奇、星奇。'},
+ {q:'「六仪」是指？',o:['戊、己、庚、辛、壬、癸','甲、乙、丙、丁、戊、己','庚、辛、壬、癸、甲、乙','子、丑、寅、卯、辰、巳'],a:0,w:'六仪为戊己庚辛壬癸。'},
+ {q:'奇门为何称为「遁甲」？',o:['甲隐藏在六仪之下','甲是凶干','甲为天干之首','甲落在九宫正中'],a:0,w:'甲最尊贵，排盘时隐于六仪之下，故称遁甲。'},
+ {q:'甲子隐于哪一仪之下？',o:['戊','己','庚','癸'],a:0,w:'甲子戊、甲戌己、甲申庚、甲午辛、甲辰壬、甲寅癸。'},
+ {q:'三吉门是指？',o:['开、休、生','开、景、生','休、杜、开','生、死、惊'],a:0,w:'开休生为三吉门。'},
+ {q:'三凶门是指？',o:['死、惊、伤','杜、景、死','伤、杜、景','开、死、惊'],a:0,w:'死惊伤为三凶门，杜景为二平门。'},
+ {q:'天蓬星原始宫位在？',o:['坎一宫（北）','离九宫（南）','震三宫（东）','乾六宫（西北）'],a:0,w:'天蓬星属水，居坎一宫。'},
+ {q:'八神之首是？',o:['值符','九天','太阴','白虎'],a:0,w:'值符为诸神之首。'},
+ {q:'冬至后所用的局称为？',o:['阳遁','阴遁','顺遁','逆遁'],a:0,w:'冬至后阳遁，夏至后阴遁。'},
+ {q:'「戴九履一」中的「一」指哪一宫？',o:['坎宫','离宫','乾宫','坤宫'],a:0,w:'履一：一在下方，为坎宫（北）。'},
+ {q:'五行中「木」生什么？',o:['火','土','金','水'],a:0,w:'木生火。'},
+ {q:'五行中「火」克什么？',o:['金','木','水','土'],a:0,w:'火克金。'},
+ {q:'天干中属「火」的是？',o:['丙、丁','甲、乙','戊、己','壬、癸'],a:0,w:'丙丁火。'},
+ {q:'十二时辰中，午时是几点？',o:['11点到13点','23点到1点','17点到19点','5点到7点'],a:0,w:'午时为11–13点，子时为23–1点。'},
+ {q:'乙奇被称为？',o:['日奇','月奇','星奇','玉奇'],a:0,w:'乙为日奇，丙为月奇，丁为星奇。'},
+ {q:'中五宫的天禽星通常寄于哪一宫？',o:['坤二宫','乾六宫','艮八宫','巽四宫'],a:0,w:'天禽星寄坤二宫。'},
+ {q:'天盘上排布的是？',o:['九星','八门','八神','地支'],a:0,w:'天盘九星、人盘八门、神盘八神。'},
+ {q:'人盘上排布的是？',o:['八门','九星','八神','天干'],a:0,w:'人盘八门。'},
+ {q:'离卦的五行属？',o:['火','水','木','金'],a:0,w:'离为火，居南方九宫。'},
+ {q:'开门最适宜做什么事？',o:['开业、面见贵人','葬礼','捕猎','打官司'],a:0,w:'开门为吉门，宜开业、见贵人。'},
+ {q:'地支「子」与「午」的关系是？',o:['六冲','六合','三刑','六害'],a:0,w:'子午方位相对，为六冲。'},
+ {q:'「寅、巳、申」三者构成？',o:['三刑','三合','六冲','六合'],a:0,w:'寅巳申为三刑（无恩之刑）。'},
+ {q:'「申子辰」三合化为什么五行？',o:['水','木','火','金'],a:0,w:'申子辰合水局，亥卯未合木局，寅午戌合火局，巳酉丑合金局。'},
+ {q:'六害中与「子」相害的是？',o:['未','午','丑','卯'],a:0,w:'子未相害。'},
+ {q:'天干中与「甲」相冲的是？',o:['庚','辛','乙','壬'],a:0,w:'甲庚、乙辛、丙壬、丁癸为天干四冲。'},
+ {q:'天干「丁」的类象是？',o:['灯烛、星火','太阳','大树','江河'],a:0,w:'丁为阴火，如灯烛星火，主文明细腻。'},
+ {q:'天干「壬」的类象是？',o:['江河、大海','刀斧','珠玉','高山'],a:0,w:'壬为阳水，如江河大海，主流动智慧。'},
+ {q:'地支「辰」对应什么生肖？',o:['龙','蛇','马','兔'],a:0,w:'子鼠丑牛寅虎卯兔辰龙巳蛇午马未羊申猴酉鸡戌狗亥猪。'},
+ {q:'八门中主「文书、考试」的是？',o:['景门','死门','伤门','杜门'],a:0,w:'景门属火，主文书、考试、宣传。'},
+ {q:'八门中最适宜「求医治病」的是？',o:['生门','死门','惊门','伤门'],a:0,w:'生门主生机，宜求医、求财。'},
+ {q:'九星中被称为文昌之星、利于考试求学的是？',o:['天辅星','天芮星','天柱星','天蓬星'],a:0,w:'天辅星属木，为文昌之星。'},
+ {q:'九星中主「疾病」的是？',o:['天芮星','天心星','天任星','天英星'],a:0,w:'天芮星为病星；天心星则为天医之星。'},
+ {q:'八神中主「暗中相助」的是？',o:['太阴','腾蛇','玄武','白虎'],a:0,w:'太阴主阴佑、暗中相助。'},
+ {q:'八神中主「欺骗、盗窃」，需防小人的是？',o:['玄武','六合','九天','值符'],a:0,w:'玄武主欺瞒盗失。'}
+];
+
+// ===== 引导式排盘 =====
+const ORDER='戊己庚辛壬癸丁丙乙',RING=[1,8,3,4,9,2,7,6],RIDX=n=>RING.indexOf(n),G8=['值符','腾蛇','太阴','六合','白虎','玄武','九地','九天'];
+const JIA={戊:'甲子',己:'甲戌',庚:'甲申',辛:'甲午',壬:'甲辰',癸:'甲寅'};
+// 值使随时支：从旬首宫起子时，阳遁顺数、阴遁逆数（中五宫寄坤二）
+function zhiShiTarget(posX,hourZhi,yang){let p=posX;const n=ZHI.indexOf(hourZhi);for(let i=0;i<n;i++)p=yang?(p%9)+1:((p+7)%9)+1;return p===5?2:p}
+function newPan(){const yang=Math.random()<0.5;const N=1+Math.floor(Math.random()*9);const yi=['戊','己','庚','辛','壬','癸'];const X=yi[Math.floor(Math.random()*6)];const others=GAN.filter(g=>g!=='甲'&&g!==X);const Y=others[Math.floor(Math.random()*others.length)];
+ const di={};for(let k=0;k<9;k++){const p=yang?((N-1+k)%9)+1:((N-1-k+9)%9)+1;di[p]=ORDER[k]}
+ const pos={};for(const p in di)pos[di[p]]=+p;
+ if(pos[X]===5||pos[Y]===5)return newPan();
+ const xunZhi=JIA[X][1],hourZhi=ZHI[(ZHI.indexOf(xunZhi)+GAN.indexOf(Y))%12],hourGZ=Y+hourZhi;
+ const zhiFu=GONG[pos[X]].star,zhiShi=GONG[pos[X]].door;const shift=((RIDX(pos[Y])-RIDX(pos[X]))+8)%8;const t3=zhiShiTarget(pos[X],hourZhi,yang);
+ return{t:'g8',step:0,k:0,ok:0,combo:0,maxCombo:0,lock:false,last:null,wait:false,yang,N,X,Y,di,pos,zhiFu,zhiShi,shift,t3,hourGan:Y,hourZhi,hourGZ,dshift:(RIDX(t3)-RIDX(pos[X])+8)%8}}
+function panTarget(){if(G.step===0){return +Object.keys(G.di).find(p=>G.di[p]===ORDER[G.k])}if(G.step===1)return G.pos[G.X];if(G.step===2)return G.pos[G.Y];return G.t3}
+function panQ(){if(G.step===0)return `${G.yang?'阳':'阴'}遁${G.N}局 · 布地盘：第 ${G.k+1}/9 个，「${ORDER[G.k]}」应落在哪一宫？`;
+ if(G.step===1)return `旬首「${JIA[G.X]}」遁于${G.X}之下。${G.X}落在地盘哪一宫？该宫之星为值符，之门为值使`;
+ if(G.step===2)return `值符星「${G.zhiFu}」随时干：时干「${G.Y}」的地盘宫是哪一宫？值符星就移到那里`;
+ return `当前时柱为「${G.hourGZ}」。值使「${G.zhiShi}」从旬首宫起子时，${G.yang?'阳遁顺数':'阴遁逆数'}到「${G.hourZhi}」时，应落哪一宫？`}
+function panFb(ok){const t=panTarget();const g=GONG[t];
+ if(G.step===0)return(ok?'正确：':'不对，')+`${ORDER[G.k]}落${g.g}宫（${g.dir}）${G.yang?'，阳遁顺布':'，阴遁逆布'}`;
+ if(G.step===1)return(ok?'正确。':'不对。')+`${JIA[G.X]}遁于${G.X}，${G.X}在${g.g}宫：值符＝${G.zhiFu}星，值使＝${G.zhiShi}`;
+ if(G.step===2)return(ok?'正确。':'不对。')+`值符星${G.zhiFu}移到${g.g}宫，八星随之顺转，每星带着原宫的地盘干`;
+ return(ok?'正确。':'不对。')+`值使「${G.zhiShi}」从${GONG[G.pos[G.X]].g}宫起子时，${G.yang?'顺':'逆'}数到${G.hourZhi}时，落${g.g}宫；其余七门再按顺时针环布`}
+function panLayer(p){const st=G.step>=3?{star:GONG[RING[(RIDX(p)-G.shift+8)%8]].star,gan:G.di[RING[(RIDX(p)-G.shift+8)%8]]}:null;
+ const door=G.step>=4?GONG[RING[(RIDX(p)-G.dshift+8)%8]].door:null;const god=G.step>=4?G8[(RIDX(p)-RIDX(G.pos[G.Y])+8)%8]:null;return{st,door,god}}
+function panGrid(){const shown=G.step===0?G.k+(G.last!=null?1:0):9;return `<div class="grid9" style="max-width:460px">${GRID.flat().map(p=>{const g=GONG[p];const j=ORDER.indexOf(G.di[p]);const L=panLayer(p);let cls='cell';if(G.last!=null){if(p===panTarget())cls+=' correct';else if(p===G.last)cls+=' wrong';else cls+=' dim'}
+ const col=WX[g.wx];return `<div class="${cls}" data-act="pan" data-n="${p}" style="border-color:${col}66;font-size:16px;gap:0"><span class="sub">${g.gua} ${g.g}宫</span>${j<shown?`<span style="font-size:20px;color:#f3e9cf">${G.di[p]}</span>`:''}${L.st?`<span class="sub" style="color:#9ec3e8">${L.st.gan}·${L.st.star}</span>`:''}${L.door?`<span class="sub" style="color:#7fd39a">${L.door}</span>`:''}${L.god?`<span class="sub" style="color:#d4a84b">${L.god}</span>`:''}</div>`}).join('')}</div>`}
+function g8View(){const done=G.step>=4;return `<div class="prompt" style="font-size:16px;line-height:1.7">${done?'排盘完成！这就是一张完整的奇门盘：地盘干 · 天盘干与九星 · 八门 · 八神':panQ()}</div>${panGrid()}<div class="feedback ${G.fbGood===false?'bad':'good'}">${G.fbText||''}</div>${nextBtn()}<p class="foot">口诀：戊己庚辛壬癸丁丙乙 · 阳遁顺布、阴遁逆布 · 值符随时干，值使随时宫</p>`}
+// ===== 断局入门 =====
+const DOOR_WX={休:'水',生:'土',伤:'木',杜:'木',景:'火',死:'土',惊:'金',开:'金'};
+const SCEN=[
+ {s:'求职、面见贵人',d:'开门',w:'开门主开启、求名、见贵人，求职求名取开门',themeId:'career'},
+ {s:'求财谋生',d:'生门',w:'生门主生机、财路，是求财最重要的用神门',themeId:'wealth'},
+ {s:'考试升学',d:'景门',w:'景门主文书、文章，若再临天辅星（文昌）更佳',themeId:'exam'},
+ {s:'求医问病',d:'生门',w:'生门主生机，也主医药，看病取生门，天心星为医生',themeId:'health'},
+ {s:'婚恋说合',d:'休门',w:'婚恋主看六合与乙庚，门上取休门（休养生息、成家）',themeId:'love'},
+ {s:'出行、远行',d:'开门',w:'开门主开启通达，出行求顺取开门；再参驿马与九天',themeId:'travel'},
+ {s:'打官司、是非',d:'惊门',w:'惊门主惊恐、口舌、官非，官司是非取惊门；公断看开门',themeId:'lawsuit'},
+ {s:'寻找失物',d:'杜门',w:'杜门主堵塞隐藏，失物多藏在暗处，寻物看杜门',themeId:'lost'},
+ {s:'谈判签约',d:'开门',w:'谈判签约以六合为合、开门为契约公事，门上取开门',themeId:'contract'},
+ {s:'搬家置业',d:'生门',w:'置业以生门为房产与生机，戊为资金，开门看手续',themeId:'house'},
+ {s:'讨债、催款',d:'伤门',w:'伤门主伤害、威逼，宜讨债捕猎，不宜出行、谈判',themeId:'debt'},
+ {s:'躲避灾祸、藏身',d:'杜门',w:'杜门主堵塞、隐藏，宜躲避防守，不宜出行',themeId:'avoid'},
+ {s:'投资理财',d:'生门',w:'投资以生门为收益、戊为本金，玄武防骗',themeId:'invest'}
+];
+const REL_OPTS=[['吉','宫生门：门得宫生，所求顺遂'],['门迫','门克宫：吉门受迫，好事多阻'],['受制','宫克门：门受宫制，力量难发挥'],['平','门生宫或比和：平平']];
+function doorPalace(d){for(const p of RING){if(GONG[RING[(RIDX(p)-G.dshift+8)%8]].door===d)return p}return null}
+function doorRel(d){const p=doorPalace(d);const dw=DOOR_WX[d[0]],pw=GONG[p].wx;if(SHENG[pw]===dw)return 0;if(KE[dw]===pw)return 1;if(KE[pw]===dw)return 2;return 3}
+let FORCE_SCEN=null;
+function newJudge(){const p=newPan();const sc=(FORCE_SCEN&&SCEN.find(s=>s.themeId===FORCE_SCEN))||SCEN[Math.floor(Math.random()*SCEN.length)];const others=shuffle(['开','休','生','伤','杜','景','死','惊'].filter(x=>x+'门'!==sc.d)).slice(0,3).map(x=>x+'门');return{...p,t:'g9',step:4,round:0,ok:0,combo:0,maxCombo:0,lock:false,last:null,wait:false,phase:0,pick:null,scen:sc,dopts:shuffle([sc.d,...others])}}
+const caseLinkBtn=()=>`<div style="text-align:center;margin-top:10px"><button class="btn sm ghost" data-act="case-from-pan">📖 看这张盘的完整解析</button></div>`;
+function g9View(){const sc=G.scen;const picked=G.pick;const ph=G.phase;
+ const headTxt=`<div class="prompt" style="font-size:15px;line-height:1.7">场景：有人要「<b style="color:#d4a84b">${sc.s}</b>」。请看下面的盘作答。</div>`;
+ const link=G.fbGood===false?caseLinkBtn():'';
+ if(ph===0){return headTxt+`<div class="qcard"><div class="q">第一步：这件事应该主要看哪一扇门？</div><div class="opts col">${G.dopts.map((o,i)=>{let cls='opt';if(picked!==null){if(o===sc.d)cls+=' right';else if(i===picked)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-act="j9" data-v="${i}" style="text-align:left">${'甲乙丙丁'[i]}．${o}</button>`}).join('')}</div><div class="feedback ${G.fbGood===false?'bad':'good'}">${G.fbText||''}</div></div>${link}${nextBtn()}`}
+ if(ph===1){return headTxt+`<div class="prompt" style="font-size:15px">第二步：「${sc.d}」现在落在哪一宫？点击该宫</div>${panGrid().replace(/data-act="pan"/g,'data-act="j9p"')}<div class="feedback ${G.fbGood===false?'bad':'good'}">${G.fbText||''}</div>${link}${nextBtn()}`}
+ const target=doorPalace(sc.d);const dw=DOOR_WX[sc.d[0]],pw=GONG[target].wx;
+ return headTxt+`<div class="qcard"><div class="q">第三步：「${sc.d}」属${dw}，落在${GONG[target].g}宫（属${pw}）。这扇门在此宫是吉是凶？</div><div class="opts col">${REL_OPTS.map((o,i)=>{let cls='opt';if(picked!==null){if(i===doorRel(sc.d))cls+=' right';else if(i===picked)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-act="j9" data-v="${i}" style="text-align:left">${'甲乙丙丁'[i]}．${o[0]}<small>${o[1]}</small></button>`}).join('')}</div><div class="feedback ${G.fbGood===false?'bad':'good'}">${G.fbText||''}</div></div>${link}${nextBtn()}`}
+function panFinal(){const g0=G.pos[G.X];return `<div class="vis" style="flex-direction:column;align-items:stretch"><div style="font-size:13px;color:#c9bda0;text-align:center;margin-bottom:8px">${G.yang?'阳':'阴'}遁${G.N}局 · 旬首${JIA[G.X]}（遁于${G.X}）· 时柱${G.hourGZ}<br>值符${G.zhiFu}星落${GONG[G.pos[G.Y]].g}宫 · 值使${G.zhiShi}落${GONG[G.t3].g}宫</div>${panGrid()}</div>`}
+
+// ===== 格局 =====
+function skyGan(g,p){return g.di[RING[(RIDX(p)-g.shift+8)%8]]}
+function ganPalace(g,gan){for(const p of RING){if(skyGan(g,p)===gan)return p}return null}
+function pairPalace(g,t,d){const p=ganPalace(g,t);return p!=null&&g.di[p]===d?p:null}
+const PATTERNS=[
+ {n:'青龙返首',t:'戊',d:'丙',j:'吉',w:'天盘戊加地盘丙。大吉，所求皆遂，贵人相助',find:g=>pairPalace(g,'戊','丙')},
+ {n:'飞鸟跌穴',t:'丙',d:'戊',j:'吉',w:'天盘丙加地盘戊。大吉，百事可为',find:g=>pairPalace(g,'丙','戊')},
+ {n:'三奇升殿',t:'乙丙丁',d:'震离兑',j:'吉',w:'天盘乙临震三宫、丙临离九宫、丁临兑七宫，三奇得旺位，吉',find:g=>{for(const q of['乙','丙','丁']){const p=ganPalace(g,q);if(p!=null&&p==={乙:3,丙:9,丁:7}[q])return p}return null}},
+ {n:'玉女守门',t:'丁',d:'值使宫',j:'吉',w:'天盘丁奇临值使门所在之宫。吉，宜婚恋、宴请、和谈',find:g=>ganPalace(g,'丁')===g.t3?g.t3:null},
+ {n:'白虎猖狂',t:'辛',d:'乙',j:'凶',w:'天盘辛加地盘乙。凶，主事多阻、人离散',find:g=>pairPalace(g,'辛','乙')},
+ {n:'青龙逃走',t:'乙',d:'辛',j:'凶',w:'天盘乙加地盘辛。凶，主财散人走',find:g=>pairPalace(g,'乙','辛')},
+ {n:'太白入荧',t:'庚',d:'丙',j:'凶',w:'天盘庚加地盘丙。凶，主贼必来、口舌是非',find:g=>pairPalace(g,'庚','丙')},
+ {n:'荧入太白',t:'丙',d:'庚',j:'凶',w:'天盘丙加地盘庚。凶，主贼必去、破财',find:g=>pairPalace(g,'丙','庚')}
+];
+function patCards(){return `<div class="dgrid">${PATTERNS.map(p=>`<div class="dcard"><div class="ic txt" style="border-color:${p.j==='吉'?'#5fc87a':'#e05a5a'};color:${p.j==='吉'?'#5fc87a':'#e05a5a'}">${p.t[0]}</div><div><b>${p.n}<span class="jx" style="background:${p.j==='吉'?'#5fc87a22':'#e05a5a22'};color:${p.j==='吉'?'#5fc87a':'#e05a5a'}">${p.j}格</span></b><small>天盘${p.t} 加 地盘${p.d}<br>${p.w}</small></div></div>`).join('')}</div>`}
+function newPattern(round,ok,combo,maxCombo){for(let i=0;i<80;i++){const p=newPan();const present=PATTERNS.filter(x=>x.find(p));if(!present.length)continue;const pat=present[Math.floor(Math.random()*present.length)];const absent=shuffle(PATTERNS.filter(x=>!present.includes(x))).slice(0,3).map(x=>x.n);return{...p,t:'g10',step:4,round:round||0,ok:ok||0,combo:combo||0,maxCombo:maxCombo||0,lock:false,last:null,wait:false,phase:0,pick:null,pat,opts:shuffle([pat.n,...absent])}}
+ return{...newPan(),t:'g10',step:4,round:round||0,ok:ok||0,combo:0,maxCombo:maxCombo||0,lock:false,last:null,wait:false,phase:0,pick:null,pat:PATTERNS[0],opts:[PATTERNS[0].n]}}
+function g10View(){const picked=G.pick;const ph=G.phase;const pal=G.pat.find(G);
+ const headTxt=`<div class="prompt" style="font-size:15px;line-height:1.7">请仔细看盘：每宫上方是天盘干（蓝）与九星，中间是地盘干，下方是门与神。</div>`;
+ if(ph===0){return headTxt+`<div class="qcard"><div class="q">这张盘中出现了下面哪一个格局？</div><div class="opts col">${G.opts.map((o,i)=>{let cls='opt';if(picked!==null){if(o===G.pat.n)cls+=' right';else if(i===picked)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-act="j10" data-v="${i}" style="text-align:left">${'甲乙丙丁'[i]}．${o}</button>`}).join('')}</div><div class="feedback ${G.fbGood===false?'bad':'good'}">${G.fbText||''}</div></div>${panGrid().replace(/data-act="pan"/g,'data-act="none"')}${nextBtn()}`}
+ if(ph===1){return headTxt+`<div class="prompt" style="font-size:15px">第二步：「${G.pat.n}」出现在哪一宫？点击该宫</div>${panGrid().replace(/data-act="pan"/g,'data-act="j10p"')}<div class="feedback ${G.fbGood===false?'bad':'good'}">${G.fbText||''}</div>${nextBtn()}`}
+ return headTxt+`<div class="qcard"><div class="q">第三步：「${G.pat.n}」是吉格还是凶格？</div><div class="opts">${['吉格','凶格'].map((o,i)=>{let cls='opt';if(picked!==null){if((G.pat.j==='吉'?0:1)===i)cls+=' right';else if(i===picked)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-act="j10" data-v="${i}" style="border-color:${i===0?'#5fc87a':'#e05a5a'};color:${i===0?'#5fc87a':'#e05a5a'}">${o}</button>`}).join('')}</div><div class="feedback ${G.fbGood===false?'bad':'good'}">${G.fbText||''}</div></div>${nextBtn()}`}
+function patPalace(g){return g.pat.find(g)}
+
+// ===== 随机排盘 · 案例解析 =====
+const JIAZI=[];for(let i=0;i<60;i++)JIAZI.push(GAN[i%10]+ZHI[i%12]);
+const CASE_STAR_WX={天蓬:'水',天芮:'土',天冲:'木',天辅:'木',天禽:'土',天心:'金',天柱:'金',天任:'土',天英:'火'};
+const CASE_BRANCH_PALACE={子:1,丑:8,寅:8,卯:3,辰:4,巳:4,午:9,未:2,申:2,酉:7,戌:6,亥:6};
+const CASE_OPPOSITE={1:9,9:1,2:8,8:2,3:7,7:3,4:6,6:4};
+const CASE_THEMES=[
+ {id:'career',icon:'💼',name:'求职面试',
+  scene:'小周投递了心仪公司的岗位，已经收到面试通知，正在准备接下来的面谈。',
+  question:'这次求职面试能否顺利拿到录用？',
+  use:{kind:'door',name:'开门',label:'开门（岗位/录用）'},
+  support:[],
+  intro:'求职取开门为用神，看岗位与录用机会；日干为求职者本人，时干为这次面试之事。',
+  plain:{good:'岗位和你说得比较投缘，面试机会也实在；只要准备到位，拿下的可能性不小。',warn:'面试本身有机会，但对方的要求可能比表面高，或者流程会拖；先别把话说满，把资料和案例备齐。'},
+  advice:'把岗位要求逐条对照，准备可量化的成果和反问问题，面试后及时跟进。'},
+ {id:'wealth',icon:'💰',name:'求财合作',
+  scene:'小陈准备与朋友合伙开一家小店，前期需要投入一笔资金，想先判断这桩合作。',
+  question:'这桩求财合作能否获得利润？',
+  use:{kind:'door',name:'生门',label:'生门（利润/财路）'},
+  support:[{kind:'stem',name:'戊',label:'戊（本金/资本）'}],
+  intro:'求财以生门为利润用神，戊为资本；日干为求测人，时干为这件事。',
+  plain:{good:'这门生意的财路看得见，投入后有机会转起来；合作方也大体能帮上忙，但钱要一笔笔管清楚。',warn:'钱能赚，但回本不会太快，容易先垫钱、后见利；最好别一次把本钱全压进去，留好周转。'},
+  advice:'先核成本、现金流与分工，把合同和退出机制写清楚，再决定投入节奏。'},
+ {id:'exam',icon:'📚',name:'考试升学',
+  scene:'小林备考已久，即将参加职业资格考试，临考前想看看这次的状态。',
+  question:'这次考试能否顺利通过？',
+  use:{kind:'door',name:'景门',label:'景门（试卷/文书）'},
+  support:[{kind:'star',name:'天辅',label:'天辅（文昌）'}],
+  intro:'考试以景门为试卷文书，天辅为文昌；日干为考生，时干为考试。',
+  plain:{good:'这次考试，你的底子和文书运都不差，正常发挥就有机会过；别松劲，稳住节奏。',warn:'考试本身能过，但容易遇到偏题、时间不够或临场紧张；把错题和真题再过一遍，别把希望押在押题上。'},
+  advice:'以真题和错题为主，按考试时间做模拟，考场上先稳住基础题。'},
+ {id:'health',icon:'🩺',name:'求医问病',
+  scene:'家人近期身体不适，准备去医院复查，想了解接下来的求医与调养。',
+  question:'当前求医问药与治疗是否顺利？',
+  use:{kind:'star',name:'天心',label:'天心（医生/治疗）'},
+  support:[{kind:'door',name:'生门',label:'生门（生机）'}],
+  concern:{kind:'star',name:'天芮',label:'天芮（病星）'},
+  intro:'求医以天心为医生、生门为生机，天芮为病星；日干为病人，时干为病情/治疗。',
+  plain:{good:'这次看病，医生和方案都比较对路，病情也在能控制的范围内；按医嘱配合，恢复会顺一些。',warn:'看病本身有机会，但病情可能会缠人、反复，或者治疗方案得调一调；别自己换药，认真复诊，听医生的。'},
+  advice:'以正规医院的诊断和医嘱为准，按时复查；盘面仅作文化参考，不要自行替代治疗。'},
+ {id:'love',icon:'💞',name:'婚恋感情',
+  scene:'小雅与伴侣相处了一段时间，正在考虑是否进一步发展关系。',
+  question:'这段感情能否走向稳定？',
+  use:{kind:'god',name:'六合',label:'六合（关系/媒合）'},
+  support:[{kind:'stem',name:'乙',label:'乙（关系一方）'},{kind:'stem',name:'庚',label:'庚（关系另一方）'}],
+  intro:'婚恋以六合为关系用神；日干为求测人，时干为对方或关系进展，兼看乙庚。',
+  plain:{good:'这段关系有往上走的空间，对方也愿意配合；只要把心里话好好说开，稳定下来的机会不小。',warn:'关系能处，但容易各想各的、谈不拢，或者一时热一时冷；别凭一次表态下结论，多看看对方长期怎么做。'},
+  advice:'把期待与边界说清楚，观察对方持续的行动，不急着用一次表态定论。'},
+ {id:'travel',icon:'🧭',name:'出行差旅',
+  scene:'小周计划下周出差，行程安排比较紧，想提前看看这趟出行。',
+  question:'这次出行是否顺利？',
+  use:{kind:'door',name:'开门',label:'开门（出行/通达）'},
+  support:[{kind:'marker',name:'horse',label:'驿马（动象）'}],
+  intro:'出行以开门为通达用神，驿马主动；日干为出行人，时干为行程。',
+  plain:{good:'这一趟出行整体顺，路上有变动也能应付；按计划走，别自己吓自己。',warn:'出行能成，但路上容易有变动，比如改签、延误或临时绕路；给自己留点时间，备好第二套方案。'},
+  advice:'核对证件、车次或航班，准备备选路线和缓冲时间，重要物品随身放。'},
+ {id:'lawsuit',icon:'⚖️',name:'官司是非',
+  scene:'小陈与合作伙伴发生纠纷，准备通过法律途径解决，想了解事情的大致走向。',
+  question:'这场官司是非的走向如何？',
+  use:{kind:'door',name:'开门',label:'开门（法院/公断）'},
+  support:[{kind:'door',name:'惊门',label:'惊门（口舌/诉状）'}],
+  intro:'官司以开门为法院公断、惊门为口舌诉状；日干为己方，时干为对方/事体。',
+  plain:{good:'这场官司你这边有条件讲清楚，程序上也占得住脚；按律师的节奏推进，结果对你不会太差。',warn:'官司能打，但过程会拖、口舌会多，别指望快刀斩乱麻；证据先收齐，别在气头上说错话。'},
+  advice:'保存证据、咨询专业律师、按程序推进；不在情绪冲动时作关键表态。'},
+ {id:'lost',icon:'🔍',name:'寻物失物',
+  scene:'小周发现随身物品不见了，回忆不起具体丢在哪里，想问还能不能找回。',
+  question:'丢失的物品还能不能找回？',
+  use:{kind:'hour',name:'hour',label:'时干（失物/事体）'},
+  support:[{kind:'god',name:'玄武',label:'玄武（遗失/暗昧）'}],
+  intro:'寻物以时干为失物，玄武为遗失/暗昧；日干为失主，值使看寻找执行。',
+  plain:{good:'东西大概率还在，没被完全带走或毁掉；按最后用它的路线找，问过的地方多问一句，有机会找回。',warn:'东西可能已经挪了位置或被别人拿走，找回来的难度偏大；先别慌，把去过的地方、监控和挂失报警都跟上，能找到多少算多少。'},
+  advice:'先按最后使用路线回溯，联系去过的场所和监控，贵重物品及时挂失或报警。'},
+ {id:'contract',icon:'🤝',name:'谈判签约',
+  scene:'小许与合作方谈了几轮，卡在分成比例上，这几天要再谈一次，想看看能否签下来。',
+  question:'这轮谈判能否顺利签约？',
+  use:{kind:'god',name:'六合',label:'六合（谈判/合作）'},
+  support:[{kind:'door',name:'开门',label:'开门（契约/公事）'},{kind:'stem',name:'丁',label:'丁（文书/条款）'}],
+  intro:'谈判以六合为合作用神，开门看契约与公事，丁主文书条款；日干为求测方，时干为这轮谈判。',
+  plain:{good:'这轮谈判有得谈，双方大体愿意往前走；把条款摊开讲清楚，签下来的机会不小。',warn:'能谈，但对方会在细节上反复拉扯，容易拖到下一轮；先把底线和中位数都准备好，别被带着走。'},
+  advice:'先列清自己的底线与可让区间，把分成、结算、退出条款写成书面文字，谈完当场确认要点。'},
+ {id:'house',icon:'🏠',name:'搬家置业',
+  scene:'小周在看出租房和二手房，预算有限，想知道这阵子换房、买房是否合适。',
+  question:'这阵子搬家置业是否顺利？',
+  use:{kind:'door',name:'生门',label:'生门（房产/置业）'},
+  support:[{kind:'stem',name:'戊',label:'戊（资金/资产）'},{kind:'door',name:'开门',label:'开门（手续/交付）'}],
+  intro:'置产以生门为房产与生机，戊为资金，开门看手续交付；日干为置业人，时干为这桩买卖。',
+  plain:{good:'房子这件事有得谈，房源和钱基本对得上；只要手续跟紧，换房或入手都能成。',warn:'房能换，但中间容易出岔子，比如价钱谈不拢、手续卡住或房东变卦；别急着交定金，把合同和权属先查清。'},
+  advice:'先核预算和月供上限，验房、查产权、看物业欠费，定金与违约金条款写进合同再付钱。'},
+ {id:'debt',icon:'🧾',name:'讨债维权',
+  scene:'小陈借钱给朋友一直没还，多次催要无果，考虑更进一步地维权。',
+  question:'这笔钱还能不能要回来？',
+  use:{kind:'door',name:'伤门',label:'伤门（讨要/施压）'},
+  support:[{kind:'door',name:'开门',label:'开门（公断/程序）'},{kind:'stem',name:'庚',label:'庚（强硬手段）'}],
+  intro:'讨债以伤门为讨要与施压，开门看公断程序，庚主强硬手段；日干为债主，时干为这笔欠款。',
+  plain:{good:'这笔钱不是完全没戏，对方多少还有还的意思；但要主动施压、把话说明白，别干等着。',warn:'钱能要回来一部分，但过程磨人，对方会拖或躲；先把证据和凭证收好，该走程序就走程序。'},
+  advice:'保留转账凭证、聊天记录和借条，先书面催告，再考虑调解或诉讼；别用违法手段施压。'},
+ {id:'avoid',icon:'🛡️',name:'避险止损',
+  scene:'小雅察觉到某件事苗头不对，想先避一避、把损失控制住，问该怎么办。',
+  question:'这阵子先避一避，能不能把损失控制住？',
+  use:{kind:'door',name:'杜门',label:'杜门（躲避/封锁）'},
+  support:[{kind:'god',name:'九地',label:'九地（宜藏宜守）'},{kind:'door',name:'休门',label:'休门（休养/收手）'}],
+  intro:'避险以杜门为宜藏，九地宜守、休门宜收手；日干为求测人，时干为这桩风险。',
+  plain:{good:'现在收手是对的，藏一藏、少出头，能把损失压在有限范围里；别贪那点回头的机会。',warn:'避是能避，但对方可能还在找、事情还会冒头；少说少动，把痕迹和证据都收好，必要时找专业的人。'},
+  advice:'先停止追加投入，保存证据与记录，减少公开露面与口头承诺，必要时咨询律师或报警。'},
+ {id:'invest',icon:'📈',name:'投资理财',
+  scene:'小陈手上有一笔闲钱，有人推荐了收益不低的项目，他想先判断能不能投。',
+  question:'这笔投资能不能赚到钱？',
+  use:{kind:'door',name:'生门',label:'生门（收益/财路）'},
+  support:[{kind:'stem',name:'戊',label:'戊（本金/资本）'}],
+  concern:{kind:'god',name:'玄武',label:'玄武（骗局/暗昧）'},
+  intro:'投资以生门为收益，戊为本金，玄武为骗局与暗昧；日干为出资人，时干为这个项目。',
+  plain:{good:'这个项目本身有赚头，本金也还扛得住；但别把全部闲钱压上，分批进、设好止盈止损。',warn:'收益听着好，风险也不小，容易踩到不透明的坑；先查清谁在管钱、钱去哪了，看不懂就别投。'},
+  advice:'只投看得懂、能查到底层资产的品种，控制单笔比例，警惕高息承诺和拉人头，保留全部凭证。'}
+];
+// 同一主题的不同背景案例（换一局或换主题时随机取一条，同一局内不变）
+const SCENE_VARIANTS={
+ career:[{s:'小周投递了心仪公司的岗位，已收到面试通知，正在准备面谈。',q:'这次面试能否拿到录用？'},
+  {s:'小林在公司内部竞聘一个更合适的岗位，马上要参加评审答辩。',q:'这次内部竞聘能不能成？'},
+  {s:'小许刚毕业，海投了两个月，最近终于有两家约面试，想先看看胜算。',q:'这两场面试哪边更稳？'}],
+ wealth:[{s:'小陈准备与朋友合伙开一家小店，需要先投一笔钱。',q:'这桩合伙生意能不能赚到钱？'},
+  {s:'小周的老客户想加订一批货，但要求账期放宽到两个月。',q:'接这单放宽账期的生意划不划算？'},
+  {s:'小许想给自家手艺开个线上小店，先投入一笔推广费试试水。',q:'这笔推广投入能不能带来回头客？'}],
+ exam:[{s:'小林备考已久，即将参加职业资格考试，临考前想看看状态。',q:'这次考试能否顺利通过？'},
+  {s:'小周在准备驾照科目二，已经练了半个月，下周考试。',q:'这次科目二能不能一次过？'},
+  {s:'小陈报名了单位的晋升笔试，名额只有两个，竞争激烈。',q:'这次晋升笔试能不能进前列？'}],
+ health:[{s:'家人近期身体不适，准备去医院复查，想了解求医与调养。',q:'这次求医问药是否顺利？'},
+  {s:'小雅术后需要复查，心里没底，想看看恢复情况。',q:'这次复查结果会不会比上次好？'},
+  {s:'小许的母亲长期失眠，换了几个医生效果一般，想再找一位看看。',q:'换医生这条路走得通吗？'}],
+ love:[{s:'小雅与伴侣相处了一段时间，正在考虑是否进一步发展。',q:'这段感情能否走向稳定？'},
+  {s:'小周和对方刚认识一个月，聊天很投机，但还没确定关系。',q:'这段关系值得继续投入吗？'},
+  {s:'小陈和伴侣最近总为小事争执，想看看能不能缓和。',q:'这段时间的矛盾能不能化解？'}],
+ travel:[{s:'小周计划下周出差，行程安排比较紧，想提前看看这趟出行。',q:'这次出行是否顺利？'},
+  {s:'小许要带父母去外地看病，路上要转两趟车。',q:'这趟带父母出门的行程顺不顺？'},
+  {s:'小雅申请了年假准备独自旅行，路线还没定死。',q:'这趟旅行会不会遇到麻烦？'}],
+ lawsuit:[{s:'小陈与合作伙伴发生纠纷，准备通过法律途径解决。',q:'这场官司的走向如何？'},
+  {s:'小周被前公司拖欠工资，准备申请劳动仲裁。',q:'这次仲裁能不能拿回欠薪？'},
+  {s:'小许的店铺被投诉侵权，对方要求赔偿，双方僵持着。',q:'这场纠纷最后会怎么收场？'}],
+ lost:[{s:'小周发现随身物品不见了，回忆不起丢在哪里。',q:'丢失的物品还能不能找回？'},
+  {s:'小陈把重要的证件夹落在某处，找了半座城还没找到。',q:'证件还能找回来吗？'},
+  {s:'小雅养的猫昨天从窗户溜了出去，一直没有回来。',q:'猫还能不能找回来？'}],
+ contract:[{s:'小许与合作方谈了几轮，卡在分成比例上，这几天要再谈一次。',q:'这轮谈判能否顺利签约？'},
+  {s:'小周的公司要续签一份年度服务合同，对方在压价。',q:'这份续签合同能不能按预期签下来？'},
+  {s:'小陈第一次接大客户的单，合同条款很多，怕踩坑。',q:'这份合同签下去会不会有问题？'}],
+ house:[{s:'小周在看出租房和二手房，预算有限，想知道这阵子换房、买房是否合适。',q:'这阵子搬家置业是否顺利？'},
+  {s:'小许看中一套房，价格谈到最后一步，犹豫要不要交定金。',q:'这套房能不能顺利买到手？'},
+  {s:'小陈打算把老房子出租，补贴一部分月供。',q:'这间老房子能不能顺利租出去？'}],
+ debt:[{s:'小陈借钱给朋友一直没还，多次催要无果，考虑更进一步地维权。',q:'这笔钱还能不能要回来？'},
+  {s:'小周给客户做完项目，尾款拖了半年，对方一直在推。',q:'这笔尾款还能不能收回来？'},
+  {s:'小雅借出去的押金，房东以各种理由不退。',q:'这笔押金能不能要回来？'}],
+ avoid:[{s:'小雅察觉到某件事苗头不对，想先避一避、把损失控制住。',q:'这阵子先避一避，能不能把损失控制住？'},
+  {s:'小陈被卷进一场同事之间的争斗，怕被牵连。',q:'这场是非会不会烧到自己身上？'},
+  {s:'小周发现合作方账目有问题，想抽身又怕撕破脸。',q:'现在抽身还来不来得及？'}],
+ invest:[{s:'小陈手上有一笔闲钱，有人推荐了收益不低的项目。',q:'这笔投资能不能赚到钱？'},
+  {s:'小许想把存款换一部分到基金里，但拿不准时机。',q:'现在进场合适吗？'},
+  {s:'小周的亲戚拉他入股一个"稳赚"的小生意。',q:'这个入股机会靠不靠谱？'}]
+};
+let CASE=null;
+function caseDayForHour(hourGan,hourZhi){
+ const want=(GAN.indexOf(hourGan)-ZHI.indexOf(hourZhi)+10)%10;
+ const pairs={0:['甲','己'],2:['乙','庚'],4:['丙','辛'],6:['丁','壬'],8:['戊','癸']};
+ let stems=(pairs[want]||['己']).filter(s=>s!=='甲');if(!stems.length)stems=['己'];
+ const dayStem=stems[Math.floor(Math.random()*stems.length)];
+ const days=JIAZI.filter(x=>x[0]===dayStem);
+ const day=days[Math.floor(Math.random()*days.length)]||['己','丑','己丑'];
+ return {gan:day[0],zhi:day[1],gz:day[0]+day[1]};
+}
+function buildCaseSky(pan){
+ const out={};
+ for(const p of RING){
+  const o=RING[(RIDX(p)-pan.shift+8)%8];
+  const stars=[GONG[o].star],gans=[pan.di[o]];
+  if(o===2){stars.push('天禽');gans.push(pan.di[5])}
+  out[p]={stars,gans};
+ }
+ return out;
+}
+function caseDoorAt(pan,p){return GONG[RING[(RIDX(p)-pan.dshift+8)%8]].door}
+function caseGodAt(pan,p){return G8[(RIDX(p)-RIDX(pan.pos[pan.Y])+8)%8]}
+function caseSkyPalace(sky,gan){if(gan==='甲')return null;for(const p of RING)if(sky[p].gans.includes(gan))return p;return null}
+function caseStarPalace(sky,star){for(const p of RING)if(sky[p].stars.includes(star))return p;return null}
+function caseDoorPalace(pan,door){for(const p of RING)if(caseDoorAt(pan,p)===door)return p;return null}
+function caseGodPalace(pan,god){for(const p of RING)if(caseGodAt(pan,p)===god)return p;return null}
+function casePalaceOf(pan,sky,day,kind,name){
+ if(kind==='door')return caseDoorPalace(pan,name);
+ if(kind==='star')return caseStarPalace(sky,name);
+ if(kind==='god')return caseGodPalace(pan,name);
+ if(kind==='stem')return caseSkyPalace(sky,name);
+ if(kind==='hour')return caseSkyPalace(sky,pan.Y);
+ if(kind==='day')return caseSkyPalace(sky,day.gan);
+ if(kind==='valueFu')return pan.pos[pan.Y];
+ if(kind==='valueDoor')return pan.t3;
+ if(kind==='marker')return caseHorsePalace(pan.hourZhi);
+ return null;
+}
+function caseEmptyPalaces(pan){
+ const hb=ZHI.indexOf(JIA[pan.X][1]);
+ const set={};[ZHI[(hb+10)%12],ZHI[(hb+11)%12]].forEach(z=>{set[CASE_BRANCH_PALACE[z]]=1});
+ return Object.keys(set).map(Number);
+}
+function caseHorsePalace(hourZhi){
+ if(['申','子','辰'].includes(hourZhi))return 8;
+ if(['寅','午','戌'].includes(hourZhi))return 2;
+ if(['巳','酉','丑'].includes(hourZhi))return 6;
+ return 4;
+}
+function caseTargets(pan,sky,day,theme){
+ const out=[];const add=(key,kind,name,label)=>{const palace=casePalaceOf(pan,sky,day,kind,name);if(palace!=null)out.push({key,kind,name,label,palace})};
+ add('main',theme.use.kind,theme.use.name,theme.use.label);
+ add('day','day',null,'日干（求测人）');
+ add('hour','hour',null,'时干（事体）');
+ add('valueFu','valueFu',null,'值符（大势/贵人）');
+ add('valueDoor','valueDoor',null,'值使（执行/落地）');
+ (theme.support||[]).forEach(s=>add('support',s.kind,s.name,s.label));
+ if(theme.concern)add('concern',theme.concern.kind,theme.concern.name,theme.concern.label);
+ return out;
+}
+const CASE_GAN_PATTERNS=[
+ {s:'戊',e:'丙',n:'青龙返首',j:'吉',w:'天盘戊加地盘丙，主大吉、所求较顺，易得贵人相助。'},
+ {s:'丙',e:'戊',n:'飞鸟跌穴',j:'吉',w:'天盘丙加地盘戊，主大吉、百事可为，行动力强。'},
+ {s:'辛',e:'乙',n:'白虎猖狂',j:'凶',w:'天盘辛加地盘乙，主阻滞、离散、口舌是非。'},
+ {s:'乙',e:'辛',n:'青龙逃走',j:'凶',w:'天盘乙加地盘辛，主财散、人走、破耗。'},
+ {s:'庚',e:'丙',n:'太白入荧',j:'凶',w:'天盘庚加地盘丙，主口舌、盗失、意外阻力。'},
+ {s:'丙',e:'庚',n:'荧入太白',j:'凶',w:'天盘丙加地盘庚，主破财、口舌、事情易起波折。'}
+];
+function casePatternsAt(pan,sky,p){
+ const found=[],earth=pan.di[p],gans=sky[p].gans,seen={};
+ const push=x=>{if(!seen[x.n]){seen[x.n]=1;found.push(x)}};
+ CASE_GAN_PATTERNS.forEach(gp=>{if(gans.includes(gp.s)&&earth===gp.e)push(gp)});
+ const rise={3:'乙',9:'丙',7:'丁'}[p];
+ if(rise&&gans.includes(rise))push({n:'三奇升殿',j:'吉',w:`天盘${rise}奇临${GONG[p].g}宫旺位，奇得旺地，吉。`});
+ if(p===pan.t3&&gans.includes('丁'))push({n:'玉女守门',j:'吉',w:'天盘丁奇临值使门所在之宫，宜和谈、文书、宴请。'});
+ return found;
+}
+function caseAllPatterns(pan,sky){
+ const out=[],seen={};
+ for(const p of RING)for(const pt of casePatternsAt(pan,sky,p)){const k=pt.n+'@'+p;if(!seen[k]){seen[k]=1;out.push({...pt,palace:p})}}
+ return out;
+}
+function caseChartFlags(pan){
+ const arr=[];
+ if(pan.shift===0)arr.push({n:'星伏吟',j:'平',w:'九星回本位，事多停滞，宜守不宜急。'});
+ if(pan.shift===4)arr.push({n:'星反吟',j:'凶',w:'九星落对宫，事多反复，变动较大。'});
+ if(pan.dshift===0)arr.push({n:'门伏吟',j:'平',w:'八门回本位，执行迟缓、进展偏慢。'});
+ if(pan.dshift===4)arr.push({n:'门反吟',j:'凶',w:'八门落对宫，执行反复、计划易变。'});
+ return arr;
+}
+
+function caseComposition(pan,sky,p){
+ return `${caseDoorAt(pan,p)}、${sky[p].stars.join('·')}、${caseGodAt(pan,p)}；天盘${sky[p].gans.join('／')}加地盘${pan.di[p]}`;
+}
+function caseQualityTone(q){
+ if(q==='大吉')return 1.5;if(q==='吉')return 1;if(q==='小吉')return 0.6;
+ if(q==='平')return 0;if(q==='平偏凶')return -0.3;if(q==='小凶')return -0.6;
+ if(q==='凶')return -1;if(q==='大凶')return -1.5;return 0;
+}
+function caseGanPairText(skyGan,earthGan){
+ const a=GAN_WX[skyGan],b=GAN_WX[earthGan];
+ if(skyGan===earthGan)return '天地盘同干，为伏吟，主静、主守、进展偏慢';
+ if(a===b)return '五行比和，主客同气，力量相当';
+ if(SHENG[a]===b)return '客生主，外来力量生助宫位，较为顺遂';
+ if(KE[a]===b)return '客克主，外部压力克入，阻力明显';
+ if(SHENG[b]===a)return '主生客，自身力量向外付出，比较耗气';
+ if(KE[b]===a)return '主克客，内部能掌控外部';
+ return '';
+}
+function caseStemTone(gans,earth){
+ let total=0;
+ gans.forEach(g=>{
+  const a=GAN_WX[g],b=GAN_WX[earth];
+  if(a===b)total+=(g===earth?0:0.1);
+  else if(SHENG[a]===b)total+=0.4;
+  else if(KE[a]===b)total-=0.6;
+  else if(SHENG[b]===a)total-=0.4;
+  else if(KE[b]===a)total+=0.4;
+ });
+ return total/gans.length;
+}
+function caseDoorQuality(door,p){
+ const dw=DOOR_WX[door[0]],pw=GONG[p].wx;
+ if(SHENG[pw]===dw)return{label:'宫生门',tone:1,text:`${GONG[p].g}宫${pw}生${door}${dw}，门得宫生，吉门更顺、凶门也有转圜。`};
+ if(KE[dw]===pw)return{label:'门迫',tone:-2,text:`${door}${dw}克${GONG[p].g}宫${pw}，为门迫，吉门减吉、凶门增凶，推进易受阻。`};
+ if(KE[pw]===dw)return{label:'受制',tone:-1,text:`${GONG[p].g}宫${pw}克${door}${dw}，门受宫制，力量难发挥，需要借外力。`};
+ if(SHENG[dw]===pw)return{label:'门生宫',tone:-0.5,text:`${door}${dw}生${GONG[p].g}宫${pw}，门气外泄，做事费力、投入偏多。`};
+ return{label:'比和',tone:0,text:`${door}${dw}与${GONG[p].g}宫${pw}比和，人与事同气，运势平稳。`};
+}
+function caseStarRel(star,p){
+ const sw=CASE_STAR_WX[star],pw=GONG[p].wx;
+ if(SHENG[pw]===sw)return{label:'宫生星',tone:0.8,text:`${GONG[p].g}宫${pw}生${star}${sw}，天时得地，星的力量能发挥。`};
+ if(KE[sw]===pw)return{label:'星克宫',tone:-0.4,text:`${star}${sw}克${GONG[p].g}宫${pw}，星势外显但易与地盘相争，阻力与机会并存。`};
+ if(KE[pw]===sw)return{label:'宫克星',tone:-0.8,text:`${GONG[p].g}宫${pw}克${star}${sw}，天时受制，星力难展。`};
+ if(SHENG[sw]===pw)return{label:'星生宫',tone:-0.4,text:`${star}${sw}生${GONG[p].g}宫${pw}，星气泄向宫位，付出多于回报。`};
+ return{label:'比和',tone:0.2,text:`${star}${sw}与${GONG[p].g}宫${pw}比和，天时与地利相合。`};
+}
+function caseRelToMain(tp,mp){
+ if(tp===mp)return{key:'samePalace',phrase:'与用神同宫',tone:0.5};
+ const tw=GONG[tp].wx,mw=GONG[mp].wx;
+ if(tw===mw)return{key:'same',phrase:'与用神宫比和',tone:0.2};
+ if(SHENG[tw]===mw)return{key:'targetShengMain',phrase:'旁宫生用神',tone:0.8};
+ if(KE[tw]===mw)return{key:'targetKeMain',phrase:'旁宫克用神',tone:-0.8};
+ if(SHENG[mw]===tw)return{key:'mainShengTarget',phrase:'用神生旁宫',tone:-0.3};
+ return{key:'mainKeTarget',phrase:'用神克旁宫',tone:0.4};
+}
+function caseRoleImpact(t,rel,theme){
+ const k=t.key;
+ if(k==='day'){
+  if(rel.key==='targetShengMain')return '日干宫生用神宫：我生事，求测人需要主动投入、配合推进，付出会比对方多；适合用行动换结果。';
+  if(rel.key==='targetKeMain')return '日干宫克用神宫：我克事，求测人对局面有主导力，主动争取更有利，但切忌操之过急。';
+  if(rel.key==='mainShengTarget')return '用神宫生日干宫：事来生人，岗位、机会或环境对求测人较友好，容易得到助力。';
+  if(rel.key==='mainKeTarget')return '用神宫克日干宫：事克人，压力落在求测人身上，条件尚不匹配，需要先补短板或借力。';
+  if(rel.key==='samePalace')return '日干与用神同宫：人与事绑在一起，成也自身、败也自身，当下状态和选择最关键。';
+  return '日干宫与用神宫比和：人与事同气，配合较顺，仍需主动推进。';
+ }
+ if(k==='hour'){
+  if(rel.key==='targetShengMain')return '时干宫生用神宫：事情本身在滋养目标，推进中有顺势的一面。';
+  if(rel.key==='targetKeMain')return '时干宫克用神宫：事体冲克目标，过程容易遇到阻力或变数。';
+  if(rel.key==='mainShengTarget')return '用神宫生时干宫：目标需要不断向事情投入，过程较费力。';
+  if(rel.key==='mainKeTarget')return '用神宫克时干宫：目标能压住事情，主动掌控、按计划推进较有利。';
+  if(rel.key==='samePalace')return '时干与用神同宫：事情与目标高度重合，焦点集中，成事也集中在一处。';
+  return '时干宫与用神宫比和：事体与目标同气，过程相对平稳。';
+ }
+ if(k==='valueFu'){
+  if(rel.key==='targetShengMain')return '值符宫生用神宫：大势与贵人站在用神一边，外部环境有扶助。';
+  if(rel.key==='targetKeMain')return '值符宫克用神宫：权威、上级或大环境对用神形成压力，宜先争取理解与支持。';
+  if(rel.key==='mainShengTarget')return '用神宫生值符宫：需要主动靠拢贵人与规则，以投入换取支持。';
+  if(rel.key==='mainKeTarget')return '用神宫克值符宫：能用自身力量影响权威，但要懂得分寸与程序。';
+  if(rel.key==='samePalace')return '值符与用神同宫：贵人、大势与事情核心一致，助力集中。';
+  return '值符宫与用神宫比和：大势平稳，不偏不倚。';
+ }
+ if(k==='valueDoor'){
+  if(rel.key==='targetShengMain')return '值使宫生用神宫：执行环节能生助目标，落地较顺。';
+  if(rel.key==='targetKeMain')return '值使宫克用神宫：执行环节有阻力，计划容易打折。';
+  if(rel.key==='mainShengTarget')return '用神宫生值使宫：目标需要不断向执行端投入，过程劳心。';
+  if(rel.key==='mainKeTarget')return '用神宫克值使宫：目标能驾驭执行，主动管理更有效。';
+  if(rel.key==='samePalace')return '值使与用神同宫：目标与执行合拍，想到就能做到。';
+  return '值使宫与用神宫比和：执行节奏平稳。';
+ }
+ if(k==='concern'){
+  if(rel.key==='targetKeMain')return '病星宫克用神宫：病势对治疗或生机形成压力，需认真对待并遵从医嘱。';
+  if(rel.key==='mainKeTarget')return '用神宫克病星宫：治疗或生机力量占优，病势较易受控。';
+  if(rel.key==='targetShengMain')return '病星宫生用神宫：病势缠绵，但治疗端有依托，重在耐心调养。';
+  if(rel.key==='mainShengTarget')return '用神宫生病星宫：治疗过程消耗较大，别急于求成。';
+  if(rel.key==='samePalace')return '病星与用神同宫：病与医同处一宫，重点在准确诊断与持续治疗。';
+  return '病星宫与用神宫比和：病势与治疗力量相对平衡，按疗程观察。';
+ }
+ if(k==='opposite'){
+  if(rel.key==='targetShengMain')return '对宫生用神：对面有外部支援，冲而不散。';
+  if(rel.key==='targetKeMain')return '对宫克用神：对面形成压力，需防对冲与突发变化。';
+  if(rel.key==='mainShengTarget')return '用神生对宫：精力容易外泄，注意节奏与资源。';
+  if(rel.key==='mainKeTarget')return '用神克对宫：能压住对面的牵制，主动应对有效。';
+  if(rel.key==='same')return '对宫比和：有冲有应，变化中仍能配合。';
+  return '对宫与用神同宫（无）。';
+ }
+ const base={
+  'targetShengMain':'生助用神，是有利的辅助条件',
+  'targetKeMain':'克制用神，会形成牵制',
+  'mainShengTarget':'受用神所生，需要消耗资源去照顾',
+  'mainKeTarget':'被用神所克，能被主体掌控',
+  'samePalace':'与用神同宫，作用集中',
+  'same':'与用神比和，可以配合'
+ };
+ return `${t.label}：${base[rel.key]||'与用神产生关联'}。`;
+}
+function caseChartScore(c,mp,mainDoor,mainStars,mainGod,mainSkies,mainEarth,targets,patterns,empties,horse){
+ const pan=c.pan;
+ const doorQ=caseDoorQuality(mainDoor,mp);
+ const doorNat=caseQualityTone(DOOR_INFO[mainDoor[0]][2]);
+ const starNat=caseQualityTone(STAR_INFO[mainStars[0]][2]);
+ const godNat=caseQualityTone(GOD_INFO[mainGod][2]);
+ const starRel=caseStarRel(mainStars[0],mp);
+ const patternTone=Math.max(-2.5,Math.min(2.5,patterns.reduce((a,p)=>a+(p.j==='吉'?1.5:-1.5),0)));
+ let score=doorQ.tone*0.9+doorNat*0.9+starNat*0.7+godNat*0.55+starRel.tone*0.45+caseStemTone(mainSkies,mainEarth)*0.55+patternTone*1.2;
+ const fu=targets.find(t=>t.key==='valueFu');
+ if(fu)score+=caseRelToMain(fu.palace,mp).tone*0.6;
+ targets.forEach(t=>{
+  if(t.key==='support')score+=caseRelToMain(t.palace,mp).tone*0.22;
+  else if(t.key==='concern'){
+   const r=caseRelToMain(t.palace,mp).key;
+   score+=r==='targetKeMain'?-0.8:r==='mainKeTarget'?0.8:r==='targetShengMain'?-0.2:r==='mainShengTarget'?-0.3:r==='samePalace'?-0.15:r==='same'?0:0;
+  }
+ });
+ if(empties.includes(mp))score-=1.1;
+ if(horse===mp)score+=0.25;
+ return score;
+}
+function caseVerdict(score){
+ if(score>=3)return{label:'吉象较明',cls:'ok',text:'这一盘整体顺手，条件比较齐，可以放心往前推；不过盘面只是参考，最后还是要靠实际准备。'};
+ if(score>=1)return{label:'偏吉有助',cls:'ok',text:'这一盘整体偏顺，有人帮、有条件，但也还有一两处要处理；把能做的先做扎实，成的机会比较大。'};
+ if(score>-1)return{label:'平中带变',cls:'hl',text:'这一盘好和不好的地方都有，结果不太一边倒，关键看你怎么选、怎么执行；稳一点往前走，边做边看。'};
+ if(score>=-3)return{label:'偏阻需调',cls:'warn',text:'这一盘挡路的地方比帮忙的多，先别急着硬上；把条件补一补、找找外援，再推会稳很多。'};
+ return{label:'阻象较重',cls:'warn',text:'这一盘阻力比较大，短期别把宝全押上；先守住底线，等条件变了再说。'};
+}
+
+
+function caseRelBetween(a,b){
+ if(a===b)return{key:'samePalace',phrase:'同宫'};
+ const aw=GONG[a].wx,bw=GONG[b].wx;
+ if(aw===bw)return{key:'same',phrase:'比和'};
+ if(SHENG[aw]===bw)return{key:'fromShengTo',phrase:`${GONG[a].g}宫生${GONG[b].g}宫`};
+ if(KE[aw]===bw)return{key:'fromKeTo',phrase:`${GONG[a].g}宫克${GONG[b].g}宫`};
+ if(SHENG[bw]===aw)return{key:'toShengFrom',phrase:`${GONG[b].g}宫生${GONG[a].g}宫`};
+ return{key:'toKeFrom',phrase:`${GONG[b].g}宫克${GONG[a].g}宫`};
+}
+function caseTagRows(targets,empties,horse){
+ const tags={};const add=(p,t,cls)=>{if(p==null)return;(tags[p]=tags[p]||[]).push([t,cls])};
+ targets.forEach(t=>{
+  if(t.key==='main')add(t.palace,'用','main');
+  else if(t.key==='day')add(t.palace,'日','day');
+  else if(t.key==='hour')add(t.palace,'时','hour');
+  else if(t.key==='valueFu')add(t.palace,'符','value');
+  else if(t.key==='valueDoor')add(t.palace,'使','value');
+  else if(t.key==='support')add(t.palace,'辅','aux');
+  else if(t.key==='concern')add(t.palace,'病','concern');
+ });
+ empties.forEach(p=>add(p,'空','empty'));add(horse,'马','horse');
+ return tags;
+}
+function caseChart(c,theme,targets,empties,horse,main){
+ const pan=c.pan,sky=c.sky,mp=main?main.palace:null,tags=caseTagRows(targets,empties,horse);
+ return `<div class="pgrid">${GRID.flat().map(p=>{
+  const tgs=(tags[p]||[]).map(x=>`<span class="ptag ${x[1]}">${x[0]}</span>`).join('');
+  if(p===5)return `<div class="pcell center"><div class="p-star" style="color:#7d735e">天禽（寄坤）</div><div class="p-earth">地盘 ${pan.di[5]}</div><div class="p-name">☯ 中五宫 · 寄坤二</div><div class="ptags">${tgs}</div></div>`;
+  const g=GONG[p],pcls='pcell'+(p===mp?' main':'');
+  return `<div class="${pcls}"><div class="p-god">${caseGodAt(pan,p)}</div><div class="p-star">${sky[p].stars.join('·')}</div><div class="p-gan">${sky[p].gans.join('／')}</div><div class="p-door">${caseDoorAt(pan,p)}</div><div class="p-earth">地盘 ${pan.di[p]}</div><div class="p-name">${g.gua?g.gua+' ':''}${g.g}宫 · ${g.dir}</div><div class="ptags">${tgs}</div></div>`;
+ }).join('')}</div>`;
+}
+function caseMeta(c,empties,horse){
+ const pan=c.pan,day=c.day,fuP=pan.pos[pan.Y];
+ return `<div class="pan-meta">
+  <span class="pmeta"><b>${pan.yang?'阳遁':'阴遁'}</b> ${pan.N}局</span>
+  <span class="pmeta"><b>日柱</b> ${day.gz}</span>
+  <span class="pmeta"><b>时柱</b> ${pan.hourGZ}</span>
+  <span class="pmeta"><b>旬首</b> ${JIA[pan.X]}（${pan.X}）</span>
+  <span class="pmeta"><b>值符</b> ${pan.zhiFu}星 · ${GONG[fuP].g}宫</span>
+  <span class="pmeta"><b>值使</b> ${pan.zhiShi} · ${GONG[pan.t3].g}宫</span>
+  <span class="pmeta"><b>时旬空</b> ${empties.map(p=>GONG[p].g+'宫').join('、')}</span>
+  <span class="pmeta"><b>驿马</b> ${GONG[horse].g}宫</span>
+ </div>`;
+}
+function ensureCase(){
+ if(!CASE){
+  const pan=newPan();
+  CASE={themeId:CASE_THEMES[0].id,pan,day:caseDayForHour(pan.hourGan,pan.hourZhi),sky:buildCaseSky(pan),pick:{}};
+ }
+ if(!CASE.pick)CASE.pick={};
+ return CASE;
+}
+function newCase(themeId){
+ const pan=newPan();
+ CASE={themeId:themeId||CASE_THEMES[0].id,pan,day:caseDayForHour(pan.hourGan,pan.hourZhi),sky:buildCaseSky(pan),pick:{}};
+}
+// 用已有的盘（练习里的盘）直接看完整案例
+function openCaseFrom(pan,themeId){
+ if(!pan)return;
+ CASE={themeId:themeId||CASE_THEMES[0].id,pan,day:caseDayForHour(pan.hourGan,pan.hourZhi),sky:buildCaseSky(pan),pick:{}};
+ S.view='case';render();
+}
+function caseScene(c,theme){
+ const vs=SCENE_VARIANTS[theme.id];
+ if(!vs||!vs.length)return{s:theme.scene,q:theme.question};
+ const key=theme.id;
+ if(c.pick[key]==null)c.pick[key]=Math.floor(Math.random()*vs.length);
+ const v=vs[c.pick[key]%vs.length];
+ return{s:v.s,q:v.q};
+}
+function caseAnalysis(c,theme,targets,empties,horse,main){
+ const pan=c.pan,sky=c.sky,day=c.day;
+ if(!main||main.palace==null)return '<p class="muted">本局用神未找到，请换一局。</p>';
+ const mp=main.palace;
+ const mainDoor=caseDoorAt(pan,mp),mainStars=sky[mp].stars,mainGod=caseGodAt(pan,mp),mainSkies=sky[mp].gans,mainEarth=pan.di[mp];
+ const doorQ=caseDoorQuality(mainDoor,mp),starRel=caseStarRel(mainStars[0],mp);
+ const doorInfo=DOOR_INFO[mainDoor[0]],starInfo=STAR_INFO[mainStars[0]],godInfo=GOD_INFO[mainGod];
+ const doorNat=caseQualityTone(doorInfo[2]),starNat=caseQualityTone(starInfo[2]),godNat=caseQualityTone(godInfo[2]);
+ const mainPatterns=casePatternsAt(pan,sky,mp);
+ const stemTone=caseStemTone(mainSkies,mainEarth);
+ const dT=targets.find(t=>t.key==='day'),hT=targets.find(t=>t.key==='hour'),fuT=targets.find(t=>t.key==='valueFu'),shT=targets.find(t=>t.key==='valueDoor');
+ const dP=dT?dT.palace:null,hP=hT?hT.palace:null,fuP=fuT?fuT.palace:null,shP=shT?shT.palace:null;
+ const dhRel=(dP!=null&&hP!=null)?caseRelBetween(dP,hP):null;
+ const fuRel=fuP!=null?caseRelToMain(fuP,mp):null;
+ const shRel=shP!=null?caseRelToMain(shP,mp):null;
+ const badgeColor=doorQ.tone>0?'#5fc87a':doorQ.tone<-1?'#e05a5a':'#d4a84b';
+ const step1=`<div class="step">
+  <div class="step-h"><span class="sn">1</span><b>先看主用神：${theme.use.label}落${GONG[mp].g}宫</b><span class="v" style="border-color:${badgeColor};color:${badgeColor}">${doorQ.label}</span></div>
+  <p>主用神落宫是断局的第一眼；再把这个宫里的门、星、神、天地盘干逐层拆开。</p>
+  <div class="facts">
+   <div class="fact"><b>落宫</b>${GONG[mp].g}宫 · ${GONG[mp].dir} · ${GONG[mp].wx}</div>
+   <div class="fact"><b>八门</b>${mainDoor} · ${doorInfo[2]}</div>
+   <div class="fact"><b>九星</b>${mainStars.join('·')}</div>
+   <div class="fact"><b>八神</b>${mainGod}</div>
+   <div class="fact"><b>天盘干</b>${mainSkies.join('／')}</div>
+   <div class="fact"><b>地盘干</b>${mainEarth}</div>
+  </div>
+  <p><span class="hl">门宫：</span>${doorQ.text}${doorNat>0?' 此门本身为'+doorInfo[2]+'，主'+doorInfo[1]+'。':''}${doorNat<0?' 此门本身为'+doorInfo[2]+'，主'+doorInfo[1]+'，需防其负面。':''}${doorNat===0?' 此门为平门，主'+doorInfo[1]+'。':''}</p>
+  <p><span class="hl">星宫：</span>${starRel.text}${mainStars[0]}本身为${starInfo[2]}星，主${starInfo[1]}。</p>
+  <p><span class="hl">八神：</span>${mainGod}为${godInfo[0]}，${godInfo[1]}。</p>
+  <p><span class="hl">天地盘干：</span>${mainSkies.map(g=>`天盘${g}加地盘${mainEarth}，${caseGanPairText(g,mainEarth)}`).join('；')}。</p>
+  ${mainPatterns.length?`<p><span class="hl">格局：</span>${mainPatterns.map(p=>`${p.n}（${p.j}格）——${p.w}`).join('；')}</p>`:`<p class="muted">主用神宫未见明显的八门十干吉凶格，以门、星、神、宫的配合为主。</p>`}
+ </div>`;
+ let dhText='';
+ if(dhRel){
+  if(dhRel.key==='samePalace')dhText='日干与时干同宫，人与事高度绑定，注意力集中；成事也看自身状态。';
+  else if(dhRel.key==='same')dhText='日干宫与时干宫比和，人与事同气，配合较顺。';
+  else if(dhRel.key==='fromShengTo')dhText='日干宫生时干宫：求测人主动投入、愿意为事付出，成事在于持续投入。';
+  else if(dhRel.key==='fromKeTo')dhText='日干宫克时干宫：人能掌控事情，主动推进较有利，但别过度用力。';
+  else if(dhRel.key==='toShengFrom')dhText='时干宫生日干宫：事来生人，环境或机会对求测人较友好。';
+  else dhText='时干宫克日干宫：事克人，压力和阻力偏大，需要先补条件、借外力。';
+ }
+ const step2=`<div class="step blue">
+  <div class="step-h"><span class="sn">2</span><b>再看日干、时干：人（${day.gan}）与事（${pan.Y}）</b></div>
+  <p>日干为求测人，时干为所问之事，以天盘所落的日干、时干取宫。</p>
+  ${dP!=null?`<p><span class="hl">日干落宫：</span>${GONG[dP].g}宫（${GONG[dP].dir}）；${caseComposition(pan,sky,dP)}。${empties.includes(dP)?'日干逢空，求测人状态未定、容易心里没底。':''}${horse===dP?'日干临马，人有走动或主动出击之象。':''}</p>`:''}
+  ${hP!=null?`<p><span class="hl">时干落宫：</span>${GONG[hP].g}宫（${GONG[hP].dir}）；${caseComposition(pan,sky,hP)}。${empties.includes(hP)?'时干逢空，事体尚未真正落地。':''}${horse===hP?'时干临马，事情在动中推进。':''}</p>`:''}
+  <p><span class="hl">人与事的关系：</span>${dhRel?dhRel.phrase+'。':''}${dhText}</p>
+ </div>`;
+ const outText=[];
+ if(fuRel&&fuT)outText.push(caseRoleImpact(fuT,fuRel,theme));
+ if(shRel&&shT)outText.push(caseRoleImpact(shT,shRel,theme));
+ const step3=`<div class="step green">
+  <div class="step-h"><span class="sn">3</span><b>看值符、值使：大势与执行</b></div>
+  <p>值符为${pan.zhiFu}星，落${GONG[fuP].g}宫；值使为${pan.zhiShi}，落${GONG[shP].g}宫。值符看大势与贵人，值使看执行与落地。</p>
+  <p><span class="hl">值符：</span>${outText[0]||''}</p>
+  <p><span class="hl">值使：</span>${outText[1]||''}${pan.zhiShi}在值使宫为${caseDoorQuality(pan.zhiShi,shP).label}，${caseDoorQuality(pan.zhiShi,shP).text}</p>
+ </div>`;
+ const rows=[];
+ targets.filter(t=>t.key!=='main').filter(t=>!(t.key==='hour'&&main.kind==='hour')).forEach(t=>{
+  if(t.palace==null)return;
+  const rel=caseRelToMain(t.palace,mp);
+  rows.push({...t,rel,impact:caseRoleImpact(t,rel,theme)});
+ });
+ const opp=CASE_OPPOSITE[mp];
+ if(opp){
+  const ot={key:'opposite',label:'对宫（冲照）',palace:opp};
+  const orel=caseRelToMain(opp,mp);
+  rows.push({...ot,rel:orel,impact:caseRoleImpact(ot,orel,theme)});
+ }
+ const counts={supportive:0,opposing:0,draining:0,controlling:0,same:0};
+ rows.forEach(r=>{
+  if(['targetShengMain','same','samePalace'].includes(r.rel.key))counts.supportive++;
+  else if(r.rel.key==='targetKeMain')counts.opposing++;
+  else if(r.rel.key==='mainShengTarget')counts.draining++;
+  else if(r.rel.key==='mainKeTarget')counts.controlling++;
+ });
+ const helpLabels=rows.filter(r=>['targetShengMain','same','samePalace'].includes(r.rel.key)).map(r=>r.label).filter((v,i,a)=>a.indexOf(v)===i);
+ const oppLabels=rows.filter(r=>r.rel.key==='targetKeMain').map(r=>r.label).filter((v,i,a)=>a.indexOf(v)===i);
+ const rowHtml=rows.map(r=>{
+  const flags=(empties.includes(r.palace)?'该宫逢空。':'')+(horse===r.palace?'该宫临马。':'');
+  return `<div class="prow"><div class="prow-h"><b>${GONG[r.palace].g}宫</b><span class="lab">${r.label}</span><span class="rel">${r.rel.phrase}</span></div><div class="prow-b">${caseComposition(pan,sky,r.palace)}</div><div class="prow-i">${r.impact}${flags?'<span class="muted">'+flags+'</span>':''}</div></div>`;
+ }).join('');
+ let balance='';
+ if(counts.supportive>counts.opposing)balance='生助/同气的力量多于牵制，外围条件对用神有利；但仍要看用神宫本身是否得力。';
+ else if(counts.supportive<counts.opposing)balance='牵制多于生助，外部条件需要协调，宜先化解关键阻力。';
+ else balance='生助与牵制相当，事情多在取舍与执行。';
+ const step4=`<div class="step pink">
+  <div class="step-h"><span class="sn">4</span><b>旁宫联动：哪些宫位在帮它或拖它</b></div>
+  <p>旁宫不只作背景。日干、时干、值符、值使与主题辅助用神，都与主用神宫发生生克；对宫则作冲照参考。</p>
+  ${rowHtml}
+  <p style="margin-top:10px">旁宫共取 ${rows.length} 处：生助/同气 ${counts.supportive} 处，克用神 ${counts.opposing} 处，用神生之 ${counts.draining} 处，用神克之 ${counts.controlling} 处。${balance}</p>
+  ${helpLabels.length?`<p><span class="hl">主要助力：</span>${helpLabels.join('、')}。</p>`:''}
+  ${oppLabels.length?`<p><span class="hl">主要牵制：</span>${oppLabels.join('、')}。</p>`:''}
+ </div>`;
+ const flags=caseChartFlags(pan);
+ const allPatterns=caseAllPatterns(pan,sky);
+ const emptyRoles=targets.filter(t=>empties.includes(t.palace)).map(t=>t.label).filter((v,i,a)=>a.indexOf(v)===i);
+ const emptyBits=[];
+ if(empties.includes(mp))emptyBits.push('主用神逢空，事情易虚、易延迟，先确认条件是否真实到位');
+ if(dP!=null&&empties.includes(dP))emptyBits.push('日干逢空，求测人状态未定或准备不足');
+ if(hP!=null&&empties.includes(hP))emptyBits.push('时干逢空，事体尚未落实');
+ if(shP!=null&&empties.includes(shP))emptyBits.push('值使逢空，执行容易落空');
+ let horseText='';
+ if(horse===mp)horseText='驿马与用神同宫，事情变化快、也主奔波，宜主动推进并及时反馈';
+ else if(dP!=null&&horse===dP)horseText='日干临马，人有走动或主动出击之象';
+ else if(hP!=null&&horse===hP)horseText='时干临马，事情在动中推进';
+ else horseText=`驿马在${GONG[horse].g}宫，不与用神、日时同宫，动象主要看值使与日时关系`;
+ const flagText=flags.length?flags.map(f=>`${f.n}：${f.w}`).join('；'):'星、门未形成整体伏吟或反吟，节奏按常规。';
+ const patternText=allPatterns.length?allPatterns.slice(0,8).map(p=>`${GONG[p.palace].g}宫「${p.n}」（${p.j}）`).join('；')+(allPatterns.length>8?' 等':'') :'全盘未见明显的八门十干吉凶格，按门、星、神与生克为主。';
+ const step5=`<div class="step blue">
+  <div class="step-h"><span class="sn">5</span><b>格局、空亡、驿马：细节修正</b></div>
+  <p><span class="hl">空亡：</span>时旬空亡在${empties.map(p=>GONG[p].g+'宫').join('、')}。${emptyBits.length?emptyBits.join('；')+'。':'用神、日干、时干均未直接落空，空亡只作旁参。'}</p>
+  <p><span class="hl">驿马：</span>${horseText}。</p>
+  <p><span class="hl">伏吟反吟：</span>${flagText}</p>
+  <p><span class="hl">全盘格局：</span>${patternText}。</p>
+ </div>`;
+ const score=caseChartScore(c,mp,mainDoor,mainStars,mainGod,mainSkies,mainEarth,targets,mainPatterns,empties,horse);
+ const good=[],bad=[];
+ if(doorQ.tone>0)good.push(`${mainDoor}${doorQ.label}，门得宫助`);else if(doorQ.tone<0)bad.push(`${mainDoor}${doorQ.label}，门气受制`);
+ if(doorNat>0)good.push(`${mainDoor}为${doorInfo[2]}门`);else if(doorNat<0)bad.push(`${mainDoor}为${doorInfo[2]}门`);
+ if(starNat>0)good.push(`${mainStars[0]}为${starInfo[2]}星`);else if(starNat<0)bad.push(`${mainStars[0]}为${starInfo[2]}星`);
+ if(godNat>0)good.push(`${mainGod}为${godInfo[2]}神`);else if(godNat<0)bad.push(`${mainGod}为${godInfo[2]}神`);
+ if(starRel.tone>0)good.push(`星宫关系为${starRel.label}`);else if(starRel.tone<0)bad.push(`星宫关系为${starRel.label}`);
+ if(stemTone>0)good.push('天地盘干以客生主或主克客为主');else if(stemTone<0)bad.push('天地盘干以客克主或主生客为主');
+ mainPatterns.forEach(p=>{if(p.j==='吉')good.push(`${p.n}吉格`);else bad.push(`${p.n}凶格`)});
+ if(fuRel){
+  if(fuRel.key==='targetShengMain')good.push('值符宫生助用神');
+  else if(fuRel.key==='targetKeMain')bad.push('值符宫牵制用神');
+  else if(fuRel.key==='mainShengTarget')bad.push('用神生值符宫，需投入以争取支持');
+  else if(fuRel.key==='mainKeTarget')good.push('用神克值符宫，能影响大势');
+  else if(fuRel.key==='samePalace')good.push('值符与用神同宫');
+  else good.push('值符宫与用神宫比和');
+ }
+ targets.filter(t=>t.key==='support').forEach(t=>{
+  const r=caseRelToMain(t.palace,mp).key;
+  if(r==='targetShengMain')good.push(`${t.label}宫生助用神`);
+  else if(r==='targetKeMain')bad.push(`${t.label}宫克制用神`);
+  else if(r==='mainShengTarget')bad.push(`用神生${t.label}宫，资源有消耗`);
+  else if(r==='mainKeTarget')good.push(`用神克${t.label}宫，能掌控`);
+  else if(r==='samePalace')good.push(`${t.label}与用神同宫`);
+  else good.push(`${t.label}与用神比和`);
+ });
+ targets.filter(t=>t.key==='concern').forEach(t=>{
+  const r=caseRelToMain(t.palace,mp).key;
+  if(r==='targetKeMain')bad.push(`${t.label}宫克用神`);
+  else if(r==='mainKeTarget')good.push(`用神克${t.label}宫`);
+  else if(r==='targetShengMain')bad.push(`${t.label}宫生用神，病势缠绵`);
+  else if(r==='mainShengTarget')bad.push(`用神生${t.label}宫，治疗消耗大`);
+ });
+ if(empties.includes(mp))bad.push('主用神逢空');
+ if(horse===mp)good.push('用神临驿马，主动则动');
+ let timing='';
+ if(empties.includes(mp))timing='用神逢空，事情容易先虚后实、节奏偏慢；先补条件，待空亡填实或冲空再推动更稳妥。';
+ else if(horse===mp)timing='用神临马，变化与移动较快，宜主动沟通、快速反馈。';
+ else timing='用神不空不马，节奏按常规推进，重点看值使宫的执行。';
+ const verdict=caseVerdict(score);
+ const isGood=score>=1,isMid=score>-1&&score<1;
+ const plainText=theme.plain?(isGood?theme.plain.good:isMid?'这一盘好和不好的地方都有，事情不算一边倒，关键看你怎么选、怎么推进；稳一点做，边做边调整。':theme.plain.warn)
+  :(isGood?'整体看，这件事的底子是好的，可以做，但要把细处做好。':isMid?'这件事有成的可能，也有拖的因素，先稳着来。':'这件事眼下的阻力比较明显，先缓一缓、补条件更稳。');
+ const plainTransform=(arr,isGood)=>arr.map(s=>{
+  let t=s.replace(/，.*$/,'');
+  t=t.replace(/^用神克值符宫.*$/,'你能压住贵人那边，主动管理更有效');
+  t=t.replace(/^用神生值符宫.*$/,'你要多投入，才能换来贵人支持');
+  t=t.replace(/^用神克(.+?)宫.*$/,'你能压住$1那边');
+  t=t.replace(/^用神生(.+?)宫.*$/,'你得往$1那边多投入');
+  t=t.replace(/^用神宫(生|克)/,'你这边$1');
+  t=t.replace(/^(.+?)宫?(生助|克制)用神$/,'$1那边'+(isGood?'能帮上忙':'会拖后腿'));
+  t=t.replace(/^(.+?)为(.+)神$/,'$1'+(isGood?'运气在帮你':'带来的压力'));
+  t=t.replace(/^(.+?)为(.+)星$/,'$1'+(isGood?'星性帮衬':'星性带来阻碍'));
+  t=t.replace(/^(.+?)为(.+)门$/,'$1'+(isGood?'本身是$2门':'本身力量受阻'));
+  t=t.replace(/^(.+?)与用神同宫$/,'$1'+(isGood?'和你站在一边':'和你挤在一起'));
+  t=t.replace(/^(.+?)与用神比和$/,'$1'+(isGood?'和你合得来':'和你容易较劲'));
+  t=t.replace(/^星宫关系为(.+)$/,'天时地利上，$1');
+  t=t.replace(/^主用神逢空$/,'关键的事眼下还悬着，没完全落地');
+  t=t.replace(/^天地盘干.*/,'主客关系'+(isGood?'顺':'有点耗'));
+  t=t.replace(/^(.+?)(吉格|凶格)$/,'$1是$2');
+  t=t.replace(/^值符宫/,'贵人宫').replace(/^值符/,'贵人');
+  t=t.replace(/^值使宫/,'执行宫').replace(/^值使/,'执行');
+  t=t.replace(/生用神/g,'给你帮忙').replace(/克用神/g,'给你添堵');
+  return t;
+ }).slice(0,3);
+ const plainGood=plainTransform(good,true),plainBad=plainTransform(bad,false);
+ const plainTiming=empties.includes(mp)?'时间上不会马上有结果，容易先虚后实、拖一拖，先别急着下结论。':horse===mp?'节奏偏快，变化和走动多，能主动就主动一点。':'进度按正常节奏走，不用特别抢，也别一直拖。';
+ const plainVerdict=isGood?'能成，值得推':isMid?'有成有拖，稳着来':'阻力大，先缓一缓';
+ const step6=`<div class="step">
+  <div class="step-h"><span class="sn">6</span><b>综合判断与建议</b><span class="v" style="border-color:${verdict.cls==='ok'?'#5fc87a':verdict.cls==='warn'?'#e05a5a':'#d4a84b'};color:${verdict.cls==='ok'?'#5fc87a':verdict.cls==='warn'?'#e05a5a':'#d4a84b'}">${plainVerdict}</span></div>
+  <p class="hl">结论：${plainText}</p>
+  <p><span class="hl">帮你的人或条件：</span>${plainGood.length?plainGood.join('；')+'。':'暂时没看到特别给力的帮手，更多靠自己。'}</p>
+  <p><span class="hl">要注意的地方：</span>${plainBad.length?plainBad.join('；')+'。':'暂时没看到特别明显的坑。'}</p>
+  <p><span class="hl">时间上：</span>${plainTiming}</p>
+  <p><span class="hl">接下来怎么做：</span>${theme.advice}</p>
+  <p class="muted" style="font-size:11px;margin-top:8px">说明：上面这段就是按这一盘的结果翻成大白话，方便直接看；术语和判断过程在上面几步里。</p>
+ </div>`;
+ return step1+step2+step3+step4+step5+step6;
+}
+function caseView(){
+ const c=ensureCase();
+ const theme=CASE_THEMES.find(t=>t.id===c.themeId)||CASE_THEMES[0];
+ const targets=caseTargets(c.pan,c.sky,c.day,theme);
+ const main=targets.find(t=>t.key==='main');
+ const empties=caseEmptyPalaces(c.pan),horse=caseHorsePalace(c.pan.hourZhi);
+ const sc=caseScene(c,theme);
+ const hasVariants=!!(SCENE_VARIANTS[theme.id]&&SCENE_VARIANTS[theme.id].length>1);
+ return head()+`<span class="back" data-act="go-home">← 返回首页</span>
+ <div class="ct">随机排盘 · 案例详解</div>
+ <div class="cs">随机抽取阴阳遁、局数与日时干支；先定主题，再按“用神→落宫→旁宫→综合”的顺序读盘。</div>
+ <div class="case-actions"><button class="btn sm" data-act="case-new">🎲 换一局</button>${hasVariants?'<button class="btn sm ghost" data-act="case-shuffle-scene">🔄 换个背景</button>':''}<button class="btn sm ghost" data-act="case-practice">✍️ 用这类题练一练</button></div> <div class="sec">一、选择主题</div>
+ <div class="theme-row">${CASE_THEMES.map(t=>`<button class="tchip ${t.id===theme.id?'on':''}" data-act="case-theme" data-id="${t.id}">${t.icon} ${t.name}</button>`).join('')}</div>
+ <div class="case-brief">
+  <div class="k">给定主题 · 案例背景</div>
+  <h3>${theme.icon} ${theme.name}</h3>
+  <p>${sc.s}</p>
+  <p class="q">所问：${sc.q}</p>
+  <div class="how">${theme.intro}　同一张盘可换主题，换主题后背景与用神都会重新取用；想要别的背景，点“换个背景”。</div>
+ </div>
+ <div class="sec">二、随机盘面</div>
+ ${caseMeta(c,empties,horse)}
+ ${caseChart(c,theme,targets,empties,horse,main)}
+ <div class="plegend"><span><span class="ptag main">用</span>主用神</span><span><span class="ptag aux">辅</span>辅助用神</span><span><span class="ptag day">日</span>日干</span><span><span class="ptag hour">时</span>时干</span><span><span class="ptag value">符</span>值符</span><span><span class="ptag value">使</span>值使</span><span><span class="ptag concern">病</span>病星</span><span><span class="ptag empty">空</span>时旬空</span><span><span class="ptag horse">马</span>驿马</span></div>
+ <p class="foot" style="margin-top:8px">随机教学局，不对应真实历法时间；天禽寄坤二，随天芮同宫显示。</p>
+ <div class="sec">三、详细解析</div>
+ <div class="porder"><span>① 主用神</span><i>→</i><span>② 落宫门/星/神/天地盘干</span><i>→</i><span>③ 日干/时干</span><i>→</i><span>④ 值符/值使</span><i>→</i><span>⑤ 旁宫/空马/格局</span><i>→</i><span>⑥ 综合</span></div>
+ ${caseAnalysis(c,theme,targets,empties,horse,main)}
+ <div class="disclaimer">说明：本页为传统术数文化学习与娱乐参考，随机局不对应真实历法时间。盘中结论不是对未来的确定预测，不构成医疗、法律、投资等专业意见；重要决定请以现实信息和专业人士判断为准。</div>
+ <div class="case-actions" style="justify-content:center;margin-top:18px"><button class="btn sm" data-act="case-new">🎲 再随机一局</button>${hasVariants?'<button class="btn sm ghost" data-act="case-shuffle-scene">🔄 换个背景</button>':''}<button class="btn sm ghost" data-act="case-practice">✍️ 练这类断法</button></div>`;
+}
+
+// ===== 状态 =====
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S=load();
+function load(){try{const d=JSON.parse(localStorage.getItem('qmdj-save')||'{}');return Object.assign({exp:0,best:{},sound:true,wrong:{},view:'home',ch:0},d)}catch(e){return{exp:0,best:{},sound:true,wrong:{},view:'home',ch:0}}}
+function save(){localStorage.setItem('qmdj-save',JSON.stringify({exp:S.exp,best:S.best,sound:S.sound,wrong:S.wrong}))}
+function markWrong(k,v){if(v)S.wrong[k]=v;else delete S.wrong[k];save()}
+const wrongCount=()=>Object.keys(S.wrong).length;
+let WRONG_ONLY=false;
+function level(){let l=LEVELS[0];for(const x of LEVELS)if(S.exp>=x[0])l=x;const i=LEVELS.indexOf(l);const next=LEVELS[i+1];return{name:l[1],cur:l[0],next:next?next[0]:null}}
+let AC=null;
+function tone(ok){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type='sine';const t=AC.currentTime;if(ok){o.frequency.setValueAtTime(523,t);o.frequency.setValueAtTime(784,t+0.1)}else{o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(170,t+0.12)}g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.start(t);o.stop(t+0.4)}catch(e){}}
+let G=null;
+const GAME_CH={g1:'c1',g2:'c2',g3:'c3',g4:'c4',g5:'c5',g6:'c3img',g7:'c2x',g8:'c6',g9:'c7',g10:'c8'};
+const GAME_DESC={g1:'看卦象点宫位：屏幕上出现一个卦，在九宫格中点出它所在的宫位。共八回合。',g2:'干支排序：先把十天干按顺序点完，再把十二地支按顺序点完。',g3:'星门归宫：给出九星或八门之一，点出它所在的宫位。共十回合。',g4:'生克判词：判断两个五行之间是相生、相克还是相同。共十回合。',g5:'综合试炼：从二十道题中随机抽十题作答。',g6:'看图识门神：先看图认出是哪一位门、星或神，再从三项中选出它的寓意，两步都对才算答对。共十回合。',g7:'刑冲合害判词：给出两个地支，判断它们是六冲、六害、相刑、六合、三合还是无特殊关系。共十回合。',g8:'引导式排盘：给定局数、旬首与时干支，依次布地盘九干、找值符值使、转天盘、转人盘（值使随时支），共十二步，最后得到一张完整的盘。',g9:'断局练习：每局给一张排好的盘和一个生活场景，分三步作答：选用神门、点出它的落宫、判断它在该宫的吉凶。共三局九问。',g10:'格局搜寻：每局给一张含有格局的盘，分三步作答：认出是哪个格局、点出它所在的宫、判断吉格还是凶格。共三局九问。'};
+
+// ===== 视图 =====
+function head(){const l=level();const pct=l.next?Math.min(100,(S.exp-l.cur)/(l.next-l.cur)*100):100;
+ return `<header class="top"><div class="brand">奇门启玄</div><div class="lv"><span class="snd" data-act="snd" title="音效开关">${S.sound?'🔊':'🔇'}</span><span>${l.name} · ${S.exp}${l.next?` / ${l.next}`:''}</span><div class="bar"><i style="width:${pct}%"></i></div></div></header>`}
+function homeView(){
+ return head()+`<section class="hero"><div><h1>奇门遁甲 · 入门修行</h1><div class="gua">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div><p>八课渐进：先学后练，循序渐进地掌握九宫八卦、干支三奇、八门九星与五行生克。　<a data-act="gallery" style="color:#d4a84b;text-decoration:underline;cursor:pointer">翻开奇门图鉴 →</a></p></div></section>
+ <div class="case-entry" data-act="open-case"><div><h2>随机排盘 · 案例详解</h2><p>随机抽取阴阳遁、局数与日时干支，13 个主题各有多种背景案例。从主用神开始，逐层看门宫、星宫、天地盘干、八神、日时、值符值使与其他宫位的影响，最后给一段大白话结论。</p></div><span class="btn sm">🎲 掷盘起局</span></div>
+ <div class="chapters">${CHAPTERS.map((c,i)=>`<div class="card ch" data-act="open-ch" data-i="${i}"><div class="cov ${c.cov}"><span class="no">第${['一','二','三','四','五','六','七','八'][i]}课</span></div><div class="body"><h3>${c.title}</h3><p>${c.sub}</p><p style="margin-top:4px">${c.desc}</p>${S.best[c.id]?`<div class="best">★ 最佳 ${S.best[c.id].ok} / ${S.best[c.id].total}</div>`:''}</div></div>`).join('')}</div>
+ <p class="foot">进度自动保存在本机浏览器 · <a data-act="wrong-open">错题本（${wrongCount()}）</a> · <a data-act="reset">重置进度</a></p>`}
+function galleryView(){const dn=[1,8,3,4,9,2,7,6];
+ const doorBox=()=>`<div class="gallery big">${Object.keys(DOOR_IMG).map(d=>`<div class="icard"><div class="ic ${DOOR_IMG[d]}"></div><b>${d}门<span class="jx" style="background:${DOOR_INFO[d][3]}22;color:${DOOR_INFO[d][3]}">${DOOR_INFO[d][2]}</span></b><small style="color:#c9bda0">${DOOR_INFO[d][0]}</small><small style="color:#a89b7f">${GONG[dn.find(n=>GONG[n].door===d+'门')].dir} · ${DOOR_INFO[d][1]}</small></div>`).join('')}</div>`;
+ const starBox=()=>`<div class="gallery big">${Object.keys(STAR_IMG).map(s=>{const n=[1,2,3,4,5,6,7,8,9].find(n=>GONG[n].star===s);return `<div class="icard"><div class="ic ${STAR_IMG[s]}"></div><b>${s}星<span class="jx" style="background:${STAR_INFO[s][3]}22;color:${STAR_INFO[s][3]}">${STAR_INFO[s][2]}</span></b><small style="color:#c9bda0">${STAR_INFO[s][0]}</small><small style="color:#a89b7f">${GONG[n].g}宫 · ${STAR_INFO[s][1]}</small></div>`}).join('')}</div>`;
+ const godBox=()=>`<div class="gallery big">${Object.keys(GOD_IMG).map(g=>`<div class="icard"><div class="ic ${GOD_IMG[g]}"></div><b>${g}<span class="jx" style="background:${GOD_INFO[g][3]}22;color:${GOD_INFO[g][3]}">${GOD_INFO[g][2]}</span></b><small style="color:#c9bda0">${GOD_INFO[g][0]}</small><small style="color:#a89b7f">${GOD_INFO[g][1]}</small></div>`).join('')}</div>`;
+ return head()+`<span class="back" data-act="go-home">← 返回</span><div class="ct">奇门图鉴</div><div class="cs">八门 · 九星 · 八神，共二十五位：水墨徽章、类象、吉凶与用途</div>
+ <div class="sec">八门</div>${doorBox()}<div class="sec">九星</div>${starBox()}<div class="sec">八神</div>${godBox()}
+ <div style="text-align:center;margin-top:28px"><button class="btn" data-act="start" data-g="g6">看图识门神 · 开始</button></div>`}
+function wrongView(){const items=Object.entries(S.wrong);const typeName={q:'知识题',r:'刑冲合害',p:'看图识门神'};const list=t=>items.filter(([k,v])=>v.type===t);
+ return head()+`<span class="back" data-act="go-home">← 返回</span><div class="ct">错题本</div><div class="cs">答错的题会自动收进来，答对后自动移除。目前 ${items.length} 题</div>
+ ${items.length?['q','r','p'].filter(t=>list(t).length).map(t=>`<div class="sec">${typeName[t]}（${list(t).length}）　<button class="btn sm ghost" data-act="wrong-practice" data-g="${t==='q'?'g5':t==='r'?'g7':'g6'}">重练这一类</button></div><div class="dgrid">${list(t).map(([k,v])=>`<div class="dcard">${v.cls?`<div class="ic ${v.cls}"></div>`:''}<div><small>${v.text}</small><small style="color:#8fd39a">✓ ${v.ans}</small>${v.w?`<small>${v.w}</small>`:''}</div></div>`).join('')}</div>`).join(''):'<p style="color:#a89b7f;text-align:center;padding:30px 0">还没有错题，继续保持！</p>'}
+ ${items.length?'<div style="text-align:center;margin-top:24px"><button class="btn sm ghost" data-act="wrong-clear">清空错题本</button></div>':''}`}
+function chapterView(){const c=CHAPTERS[S.ch];
+ return head()+`<span class="back" data-act="go-home">← 返回课程总览</span><div class="ct">${c.title}</div><div class="cs">${c.sub}　·　${c.desc}</div>
+ <div class="sec">学一学 · 点击卡片看讲解</div>
+ ${c.lessons.map(l=>`<div class="lesson" data-act="flip"><div class="lt">${l.t}<small>展开讲解 ▾</small></div>${l.v?l.v():''}<div class="lc">${l.c}</div></div>`).join('')}
+ <div class="sec">练一练</div>
+ <p style="color:#a89b7f;font-size:14px;margin-bottom:14px">${GAME_DESC[c.game]}</p>
+ <button class="btn" data-act="start" data-g="${c.game}">开始试炼</button>
+ ${c.id==='c3'?`<button class="btn ghost" data-act="start" data-g="g6" style="margin-left:10px">看图识门神</button><br><span style="color:#a89b7f;font-size:13px">${GAME_DESC.g6}</span>${S.best.c3img?`<span style="margin-left:10px;color:#8fbf9f;font-size:13px">最佳 ${S.best.c3img.ok}/${S.best.c3img.total}</span>`:''}`:''}
+ ${c.id==='c2'?`<button class="btn ghost" data-act="start" data-g="g7" style="margin-left:10px">刑冲合害判词</button><br><span style="color:#a89b7f;font-size:13px">${GAME_DESC.g7}</span>${S.best.c2x?`<span style="margin-left:10px;color:#8fbf9f;font-size:13px">最佳 ${S.best.c2x.ok}/${S.best.c2x.total}</span>`:''}`:''}
+ ${S.best[c.id]?`<span style="margin-left:14px;color:#8fbf9f;font-size:13px">最佳 ${S.best[c.id].ok}/${S.best[c.id].total}</span>`:''}
+ ${c.id==='c7'?`<div style="margin-top:16px"><button class="btn ghost" data-act="open-case">🎲 随机排盘 · 案例详解</button><br><span style="color:#a89b7f;font-size:13px">随机一张盘，选一个主题，按“用神→旁宫→综合”完整读一遍。</span></div>`:''}`}
+
+// ===== 游戏框架 =====
+const INITS={
+ g1(){return{seq:shuffle([1,2,3,4,6,7,8,9]),i:0,ok:0,combo:0,maxCombo:0,lock:false,last:null}},
+ g2(){return{stage:0,items:shuffle(GAN),need:GAN,idx:0,miss:0,combo:0,maxCombo:0}},
+ g3(){const pool=[];for(const n of[1,2,3,4,6,7,8,9]){pool.push({t:'star',n});pool.push({t:'door',n})}return{seq:shuffle(pool).slice(0,10),i:0,ok:0,combo:0,maxCombo:0,lock:false,last:null}},
+ g4(){const seq=[];for(let i=0;i<10;i++){const a=WU[Math.floor(Math.random()*5)];const r=['sheng','ke','same'][Math.floor(Math.random()*3)];const b=r==='sheng'?SHENG[a]:r==='ke'?KE[a]:a;seq.push({a,b,r})}return{seq,i:0,ok:0,combo:0,maxCombo:0,lock:false,last:null}},
+ g5(){const src=WRONG_ONLY?(POOL.filter(q=>S.wrong['q:'+q.q]).length?POOL.filter(q=>S.wrong['q:'+q.q]):POOL):POOL;const qs=shuffle(src).slice(0,10).map(q=>{const order=shuffle(q.o.map((_,i)=>i));return{q:q.q,w:q.w,opts:order.map(i=>q.o[i]),a:order.indexOf(q.a)}});return{qs,i:0,ok:0,combo:0,maxCombo:0,lock:false,pick:null}},
+ g6(){let all=[];Object.keys(DOOR_IMG).forEach(d=>all.push({name:d+'门',cls:DOOR_IMG[d]}));Object.keys(STAR_IMG).forEach(s=>all.push({name:s+'星',cls:STAR_IMG[s]}));Object.keys(GOD_IMG).forEach(g=>all.push({name:g,cls:GOD_IMG[g]}));
+  const pick=WRONG_ONLY&&all.some(o=>S.wrong['p:'+o.name])?all.filter(o=>S.wrong['p:'+o.name]):all;
+  const seq=shuffle(pick).slice(0,10).map(t=>{const others=shuffle(all.filter(o=>o.name!==t.name)).slice(0,3).map(o=>o.name);return{...t,mean:MEANING(t.name),opts:shuffle([t.name,...others])}});
+  return{seq,i:0,ok:0,combo:0,maxCombo:0,lock:false,pick:null,phase:0}},
+ g7(){const types=['六冲','六害','三刑','六合','三合','无'];let all=[];for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)all.push([ZHI[i],ZHI[j]]);
+  if(WRONG_ONLY&&all.some(p=>S.wrong['r:'+p[0]+p[1]]||S.wrong['r:'+p[1]+p[0]]))all=all.filter(p=>S.wrong['r:'+p[0]+p[1]]||S.wrong['r:'+p[1]+p[0]]);
+  const by={};types.forEach(t=>by[t]=shuffle(all.filter(p=>{const r=REL[p[0]+p[1]]||REL[p[1]+p[0]]||[];return t==='无'?r.length===0:(r.length===1&&r[0]===t)})));
+  const seq=[];for(let k=0;k<10;k++){const t=types[k%6];const arr=by[t].length?by[t]:by['六冲'];seq.push({a:arr[0][0],b:arr[0][1],r:t,opts:types.slice()})}
+  return{seq,i:0,ok:0,combo:0,maxCombo:0,lock:false,pick:null}},
+ g8(){return newPan()},
+ g9(){return newJudge()},
+ g10(){return newPattern(0,0,0,0)}
+};
+function startGame(t,wrong){WRONG_ONLY=!!wrong;G={t,done:false,...INITS[t]()};WRONG_ONLY=false;G.title=wrong?'错题重练':'';S.view='game';render()}
+function hit(ok){if(ok){G.combo=(G.combo||0)+1;G.maxCombo=Math.max(G.maxCombo||0,G.combo)}else G.combo=0;tone(ok)}
+const nextBtn=()=>G.wait?`<div style="text-align:center;margin-top:12px"><button class="btn sm" data-act="nextq">下一题 →</button></div>`:'';
+function after(ok){render(true);const go=G.next;G.wait=false;if(ok){setTimeout(()=>{if(G&&G.next===go)go()},1600)}else{G.wait=true;render(true)}}
+function nextRound(per){G.lock=false;G.last=null;G.fbText='';G.pick=null;G.phase=0;G.wait=false;G.i++;if(G.i>=G.seq.length)finishGame(G.ok,G.seq.length,per);else render()}
+function finishGame(ok,total,per){const gain=Math.max(0,Math.round(ok*per));S.exp+=gain;const ch=GAME_CH[G.t];if(!S.best[ch]||ok>S.best[ch].ok)S.best[ch]={ok,total};save();G.done=true;G.ok=ok;G.total=total;G.gain=gain;render()}
+function resultView(){const r=G.ok/G.total;const stars=r>=0.9?'★★★':r>=0.6?'★★☆':'★☆☆';const name=r>=0.9?'玄机通达':r>=0.6?'渐入佳境':'再修一遍';
+ return head()+`<div class="result"><div class="stars">${stars}</div><h2>${name}</h2><p>答对 ${G.ok} / ${G.total}　·　最高连击 ×${G.maxCombo||0}　·　经验 +${G.gain}</p>${G.t==='g8'?panFinal():''}${G.t==='g9'?`<p style="font-size:13px;color:#a89b7f;margin-top:6px">还想再读一遍这张盘？可以看它的完整案例解析。</p><div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="case-from-pan">📖 看这张盘的完整解析</button></div>`:''}<div class="row"><button class="btn sm" data-act="again">再练一次</button><button class="btn sm ghost" data-act="back-ch">${G.fromGallery?'返回图鉴':'返回课程'}</button></div></div>`}
+function ghead(c){return `<div class="ghead"><span class="back" data-act="back-ch">← 退出</span><span class="r"><span>${G.title||c.title} · ${G.t==='g9'||G.t==='g10'?`第 ${G.round+1} / 3 局`:G.t==='g8'?`已答对 ${G.ok}`:G.t==='g2'?`第${G.stage+1}/2阶段`:`${G.i+1} / ${G.seq.length}`}</span>${G.combo>1?`<span class="combo">连击 ×${G.combo}</span>`:''}</span></div>`}
+function gameView(){if(G.done)return resultView();const c=CHAPTERS.find(x=>x.id===GAME_CH[G.t])||{title:'奇门图鉴'};const h=head()+ghead(c);
+ if(G.t==='g1')return h+g1View();if(G.t==='g2')return h+g2View();if(G.t==='g3')return h+g3View();if(G.t==='g4')return h+g4View();if(G.t==='g6')return h+g6View();if(G.t==='g7')return h+g7View();if(G.t==='g8')return h+g8View();if(G.t==='g9')return h+g9View();if(G.t==='g10')return h+g10View();return h+g5View()}
+function gridHTML(target,picked){return `<div class="grid9">${GRID.flat().map(n=>{const p=GONG[n];let cls='cell';const col=n===5?'#8a7b5c':WX[p.wx];if(n===5)cls+=' center';
+ if(picked){if(n===target)cls+=' correct';else if(n===picked)cls+=' wrong';else cls+=' dim'}
+ return `<div class="${cls}" data-act="cell" data-n="${n}" style="border-color:${col}66;box-shadow:inset 0 0 20px ${col}22"><span>${p.gua||'五'}</span><span class="sub">${p.g}宫 · ${p.dir}</span>${picked?`<span class="sub">${p.star}${p.door?' · '+p.door:''}</span><span class="sub" style="color:#d4a84b">${GOD_POS[n]||''}</span>`:''}</div>`}).join('')}</div>`}
+
+function g1View(){const t=G.seq[G.i];const p=GONG[t];
+ return `<div class="prompt">「${p.gua} ${p.g}」卦落在哪一宫？<span class="big" style="color:${WX[p.wx]}">${p.gua}</span></div>${gridHTML(t,G.last)}
+ <div class="feedback ${G.fb==='good'?'good':'bad'}">${G.fbText||'点击宫位作答'}</div>${nextBtn()}<p class="foot">口诀：戴九履一，左三右七，二四为肩，六八为足</p>`}
+function g2View(){const isGan=G.stage===0;const need=G.need;
+ return `<div class="prompt">按顺序点击「${isGan?'十天干':'十二地支'}」</div><div class="opts">${G.items.map(v=>{const k=need.indexOf(v);const w=isGan?GAN_WX[v]:ZHI_WX[v];const c=WX[w];return `<button class="opt ${k<G.idx?'done':''}" data-act="order" data-v="${v}" style="border-color:${c}88;color:${c}"><b style="font-size:22px;color:#f1e6cc">${v}</b><small>${k<G.idx?'第'+(k+1):isGan?w:ZODIAC[v]+' · '+w}</small></button>`}).join('')}</div><div class="feedback ${G.fb==='good'?'good':'bad'}">${G.fbText||`已排好 ${G.idx} / ${need.length}，错误 ${G.miss} 次`}</div>`}
+function g3View(){const t=G.seq[G.i];const p=GONG[t.n];const name=t.t==='star'?p.star:p.door;const cls=t.t==='star'?STAR_IMG[name]:DOOR_IMG[name[0]];const c=WX[p.wx];
+ return `<div class="prompt">${t.t==='star'?'九星':'八门'}「${name}」的原始宫位在九宫中的哪一宫？<div class="ic badge ${cls}"></div><span style="font-size:26px;color:${c}">${name}</span></div>${gridHTML(t.n,G.last)}<div class="feedback ${G.fb==='good'?'good':'bad'}">${G.fbText||'点击宫位作答'}</div>${nextBtn()}`}
+function g7View(){const t=G.seq[G.i];const picked=G.pick;const ca=WX[ZHI_WX[t.a]],cb=WX[ZHI_WX[t.b]];const lbl={'六冲':'相冲','六害':'相害','三刑':'相刑','六合':'六合','三合':'三合','无':'无特殊关系'};
+ return `<div class="qcard"><div class="q">地支「<span class="el" style="color:${ca}">${t.a}</span>」与「<span class="el" style="color:${cb}">${t.b}</span>」之间是什么关系？</div><div class="opts">${t.opts.map((o,i)=>{let cls='opt';if(picked!==null){if(o===t.r)cls+=' right';else if(i===picked)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-act="rel" data-v="${i}">${lbl[o]}</button>`}).join('')}</div><div class="feedback ${G.fb==='good'?'good':'bad'}">${G.fbText||'请选择'}</div>${nextBtn()}</div><div class="dots">${G.seq.map((_,i)=>`<i class="${i<G.i?(G.hist&&G.hist[i]?'ok':'bad'):i===G.i?'cur':''}"></i>`).join('')}</div>`}
+function MEANING(n){if(n.endsWith('门'))return DOOR_INFO[n[0]][1];if(n.endsWith('星'))return STAR_INFO[n.slice(0,-1)][1];return GOD_INFO[n][1]}
+const ALL_MEANINGS=[...Object.values(DOOR_INFO),...Object.values(STAR_INFO),...Object.values(GOD_INFO)].map(v=>v[1]);
+function g6View(){const t=G.seq[G.i];const picked=G.pick;
+ if(G.phase===1){return `<div class="prompt">「${t.name}」的寓意是？<div class="ic badge ${t.cls}" style="width:160px;height:160px"></div></div><div class="opts col">${G.mopts.map((o,i)=>{let cls='opt';if(picked!==null){if(o===t.mean)cls+=' right';else if(i===picked)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-act="mean" data-v="${i}" style="text-align:left">${'甲乙丙丁'[i]}．${o}</button>`}).join('')}</div><div class="feedback ${G.fb==='good'?'good':'bad'}">${G.fbText||'想一想图中的意象'}</div>${nextBtn()}<div class="dots">${G.seq.map((_,i)=>`<i class="${i<G.i?(G.hist&&G.hist[i]?'ok':'bad'):i===G.i?'cur':''}"></i>`).join('')}</div>`}
+ return `<div class="prompt">看图识门神：图中的是哪一位？<div class="ic badge ${t.cls}" style="width:220px;height:220px"></div></div><div class="opts col">${t.opts.map((o,i)=>{let cls='opt';if(picked!==null){if(o===t.name)cls+=' right';else if(i===picked)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-act="pic" data-v="${i}">${'甲乙丙丁'[i]}．${o}</button>`}).join('')}</div><div class="feedback ${G.fb==='good'?'good':'bad'}">${G.fbText||'先认出它是谁，再选出它的寓意'}</div>${nextBtn()}<div class="dots">${G.seq.map((_,i)=>`<i class="${i<G.i?(G.hist&&G.hist[i]?'ok':'bad'):i===G.i?'cur':''}"></i>`).join('')}</div>`}
+function g4View(){const t=G.seq[G.i];
+ return `<div class="qcard"><div class="q">「<span class="el" style="color:${WX[t.a]}">${EMO[t.a]}</span><span style="color:${WX[t.a]};font-size:28px">${t.a}</span>」与「<span class="el" style="color:${WX[t.b]}">${EMO[t.b]}</span><span style="color:${WX[t.b]};font-size:28px">${t.b}</span>」的关系是？</div><div class="opts">${[['相生','#5fbf7f'],['相克','#e5604f'],['相同','#d4a84b']].map((o,i)=>`<button class="opt" data-act="wx" data-v="${i}" style="border-color:${o[1]};color:${o[1]}">${o[0]}</button>`).join('')}</div><div class="feedback ${G.fb==='good'?'good':'bad'}">${G.fbText||'请选择'}</div>${nextBtn()}</div>`}
+function g5View(){const q=G.qs[G.i];
+ return `<div class="qcard"><div class="q">${q.q}</div><div class="opts col">${q.opts.map((o,i)=>{let cls='opt';if(G.pick!==null){if(i===q.a)cls+=' right';else if(i===G.pick)cls+=' wrong';else cls+=' dim'}return `<button class="${cls}" data-act="mcq" data-v="${i}">${'甲乙丙丁'[i]}．${o}</button>`}).join('')}</div>${G.pick!==null?`<div class="feedback ${G.pick===q.a?'good':'bad'}">${G.pick===q.a?'答对了！':'答错了。'}${q.w}</div>`:''}</div>${G.pick!==null?`<div style="text-align:center;margin-top:14px"><button class="btn sm" data-act="next">${G.i<G.qs.length-1?'下一题':'查看结果'}</button></div>`:''}<div class="dots">${G.qs.map((_,i)=>`<i class="${i<G.i?(G.hist&&G.hist[i]?'ok':'bad'):i===G.i?'cur':''}"></i>`).join('')}</div>`}
+
+// ===== 交互 =====
+let HIST=[],LAST='home',BACKING=false;
+function goBack(){while(HIST.length&&HIST[HIST.length-1]==='game')HIST.pop();if(HIST.length){BACKING=true;S.view=HIST.pop();render();BACKING=false;return true}if(S.view!=='home'){S.view='home';render();return true}return false}
+function pageY(){return (window.pageYOffset||(document.documentElement&&document.documentElement.scrollTop)||0)}
+function render(keepScroll){
+ const changed=S.view!==LAST;
+ const y=pageY();
+ if(changed){if(!BACKING)HIST.push(LAST);if(HIST.length>30)HIST.shift();LAST=S.view}
+ const app=$('#app');app.innerHTML=S.view==='home'?homeView():S.view==='chapter'?chapterView():S.view==='gallery'?galleryView():S.view==='wrong'?wrongView():S.view==='case'?caseView():gameView();
+ if(keepScroll&&!changed)window.scrollTo(0,y);else window.scrollTo(0,0);
+ syncTop();}
+function syncTop(){const b=$('#toTop');if(b)b.classList.toggle('show',pageY()>420)}
+window.addEventListener('scroll',()=>{const b=$('#toTop');if(!b)return;const on=pageY()>420;if(b.classList.contains('show')!==on)b.classList.toggle('show',on)},{passive:true});
+document.addEventListener('click',e=>{const t=e.target.closest('#toTop');if(!t)return;try{window.scrollTo({top:0,behavior:'smooth'})}catch(err){window.scrollTo(0,0)}});
+$('#app').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
+ if(act==='open-ch'){S.ch=+el.dataset.i;S.view='chapter';render()}
+ else if(act==='go-home'){S.view='home';render()}
+ else if(act==='back-ch'){S.view=(G&&G.fromGallery)?'gallery':'chapter';render()}
+ else if(act==='flip'){el.classList.toggle('open')}
+ else if(act==='snd'){S.sound=!S.sound;save();render()}
+ else if(act==='start'){const from=S.view;startGame(el.dataset.g);G.fromGallery=(from==='gallery')}
+ else if(act==='again'){startGame(G.t)}
+ else if(act==='reset'){S.exp=0;S.best={};save();render()}
+ else if(act==='open-case'){newCase(CASE?CASE.themeId:CASE_THEMES[0].id);S.view='case';render()}
+ else if(act==='case-new'){newCase(CASE?CASE.themeId:CASE_THEMES[0].id);render()}
+ else if(act==='case-theme'){ensureCase();CASE.themeId=el.dataset.id;render(true)}
+ else if(act==='case-shuffle-scene'){ensureCase();const th=CASE_THEMES.find(t=>t.id===CASE.themeId)||CASE_THEMES[0];const vs=SCENE_VARIANTS[th.id]||[];if(vs.length>1){const cur=CASE.pick[th.id]||0;CASE.pick[th.id]=(cur+1)%vs.length}render(true)}
+ else if(act==='case-from-pan'){if(!G||!G.di)return;const th=(G.scen&&G.scen.themeId)||'career';openCaseFrom(G,th)}
+ else if(act==='case-practice'){FORCE_SCEN=(CASE&&CASE.themeId)||null;startGame('g9');FORCE_SCEN=null}
+ else if(act==='cell'){if(G.lock)return;const n=+el.dataset.n;const t=G.t==='g1'?G.seq[G.i]:G.seq[G.i].n;G.lock=true;G.last=n;const ok=n===t;hit(ok);
+  if(ok){G.ok++;G.fb='good';G.fbText='正确！'+GONG[t].g+'宫在'+GONG[t].dir}else{G.fb='bad';G.fbText='不对，正确答案是'+GONG[t].g+'宫（'+GONG[t].dir+'）'}
+  G.next=()=>nextRound(G.t==='g1'?12:10);after(ok)}
+ else if(act==='order'){const v=el.dataset.v;if(v===G.need[G.idx]){hit(true);G.idx++;G.fb='good';G.fbText='✓ '+v;if(G.idx>=G.need.length){if(G.stage===0){G.stage=1;G.items=shuffle(ZHI);G.need=ZHI;G.idx=0;G.fbText='十天干完成！接下来是十二地支';render();setTimeout(()=>{G.fb='';G.fbText='';render()},2500);return}finishGame(22-G.miss,22,5);return}}else{hit(false);G.miss++;G.fb='bad';G.fbText=v+' 的顺序不对，再想想'}
+  render();if(G.fb==='good'){setTimeout(()=>{if(G.fb==='good'){G.fb='';G.fbText='';render()}},150)}}
+ else if(act==='wx'){if(G.lock)return;G.lock=true;const pick=+el.dataset.v;const t=G.seq[G.i];const right=t.r==='sheng'?0:t.r==='ke'?1:2;const ok=pick===right;hit(ok);if(ok)G.ok++;
+  const rel=t.r==='sheng'?'生':t.r==='ke'?'克':'与';const tail=t.r==='same'?'相同五行':t.b;
+  G.fb=ok?'good':'bad';G.fbText=(ok?'正确！':'不对，')+t.a+rel+tail;
+  G.next=()=>nextRound(10);after(ok)}
+ else if(act==='mcq'){if(G.pick!==null)return;const pick=+el.dataset.v;G.pick=pick;const q=G.qs[G.i];const ok=pick===q.a;hit(ok);(G.hist=G.hist||[])[G.i]=ok;if(ok)G.ok++;markWrong('q:'+q.q,ok?null:{type:'q',text:q.q,ans:q.opts[q.a],w:q.w});render()}
+ else if(act==='next'){G.pick=null;G.i++;if(G.i>=G.qs.length)finishGame(G.ok,G.qs.length,12);else render()}
+ else if(act==='rel'){if(G.lock||G.pick!==null)return;G.lock=true;const pick=+el.dataset.v;G.pick=pick;const t=G.seq[G.i];const ok=t.opts[pick]===t.r;hit(ok);(G.hist=G.hist||[])[G.i]=ok;if(ok)G.ok++;const rl={六冲:'相冲',六害:'相害',三刑:'相刑',六合:'六合',三合:'三合',无:'无特殊关系'}[t.r];markWrong('r:'+t.a+t.b,ok?null:{type:'r',text:t.a+' 与 '+t.b,ans:rl});const why={'六冲':'方位相对，主动荡变化','六害':'相害，主暗损','三刑':'相刑，主刑伤官非','六合':'六合，主和谐','三合':'三合局，主相助','无':'两者之间没有冲、害、刑、合的关系'}[t.r];G.fb=ok?'good':'bad';G.fbText=(ok?'正确！':'不对。')+t.a+'与'+t.b+'：'+({六冲:'相冲',六害:'相害',三刑:'相刑',六合:'六合',三合:'三合',无:'无特殊关系'})[t.r]+'（'+why+'）';G.next=()=>nextRound(10);after(ok)}
+ else if(act==='nextq'){if(G&&G.next){const go=G.next;go()}}
+ else if(G.t==='g9'&&act==='j9'){if(G.lock||G.pick!==null)return;const pick=+el.dataset.v;G.pick=pick;const sc=G.scen;let ok;
+  if(G.phase===0){ok=G.dopts[pick]===sc.d;G.fbText=ok?'正确。':'不对。这件事应看「'+sc.d+'」：'+sc.w}
+  else{const r=doorRel(sc.d);ok=pick===r;const p=doorPalace(sc.d);const dw=DOOR_WX[sc.d[0]],pw=GONG[p].wx;G.fbText=ok?'正确。':'不对。'+sc.d+'（'+dw+'）落'+GONG[p].g+'宫（'+pw+'）：'+REL_OPTS[r][1]}
+  G.fbGood=ok;hit(ok);if(ok)G.ok++;G.next=()=>{G.lock=false;G.pick=null;G.fbText='';G.phase++;if(G.phase>=3){G.round++;if(G.round>=3){finishGame(G.ok,9,12);return}Object.assign(G,newJudge(),{ok:G.ok,combo:G.combo,maxCombo:G.maxCombo,round:G.round})}render()};after(ok)}
+ else if(G.t==='g10'&&act==='j10'){if(G.lock||G.pick!==null)return;const pick=+el.dataset.v;G.pick=pick;let ok;
+  if(G.phase===0){ok=G.opts[pick]===G.pat.n;G.fbText=ok?'正确。':'不对。盘中有「'+G.pat.n+'」：'+G.pat.w}
+  else{ok=(G.pat.j==='吉'?0:1)===pick;G.fbText=ok?'正确。':'不对。「'+G.pat.n+'」是'+G.pat.j+'格：'+G.pat.w}
+  G.fbGood=ok;hit(ok);if(ok)G.ok++;G.next=()=>{G.lock=false;G.pick=null;G.fbText='';G.phase++;if(G.phase>=3){const r=G.round+1;if(r>=3){finishGame(G.ok,9,12);return}Object.assign(G,newPattern(r,G.ok,G.combo,G.maxCombo))}render()};after(ok)}
+ else if(G.t==='g10'&&act==='j10p'){if(G.lock||G.last!=null)return;const n=+el.dataset.n;const t=patPalace(G);const ok=n===t;G.lock=true;G.last=n;G.fbGood=ok;hit(ok);if(ok)G.ok++;G.fbText=ok?'正确。'+G.pat.n+'在'+GONG[t].g+'宫':'不对。'+G.pat.n+'在'+GONG[t].g+'宫（天盘'+skyGan(G,t)+'加地盘'+G.di[t]+'）';G.next=()=>{G.lock=false;G.last=null;G.fbText='';G.phase=2;render()};after(ok)}
+ else if(G.t==='g9'&&act==='j9p'){if(G.lock||G.last!=null)return;const n=+el.dataset.n;const sc=G.scen;const t=doorPalace(sc.d);const ok=n===t;G.lock=true;G.last=n;G.fbGood=ok;hit(ok);if(ok)G.ok++;const pw=GONG[t].wx;G.fbText=ok?'正确。'+sc.d+'落'+GONG[t].g+'宫，该宫属'+pw:'不对。'+sc.d+'落'+GONG[t].g+'宫（'+GONG[t].dir+'）';G.next=()=>{G.lock=false;G.last=null;G.fbText='';G.phase=2;render()};after(ok)}
+ else if(act==='pan'){if(G.lock||G.last!=null)return;const n=+el.dataset.n;const ok=n===panTarget();G.lock=true;G.last=n;hit(ok);G.fbGood=ok;if(ok)G.ok++;G.fbText=panFb(ok);
+  G.next=()=>{G.lock=false;G.last=null;G.fbText='';if(G.step===0){G.k++;if(G.k>=9)G.step=1}else if(G.step===1)G.step=2;else if(G.step===2)G.step=3;else{G.step=4;finishGame(G.ok,12,10);return}render()};after(ok)}
+ else if(act==='wrong-open'){S.view='wrong';render()}
+ else if(act==='wrong-clear'){S.wrong={};save();render()}
+ else if(act==='wrong-practice'){startGame(el.dataset.g,true)}
+ else if(act==='gallery'){S.view='gallery';render()}
+ else if(act==='pic'){if(G.lock||G.pick!==null)return;G.lock=true;const pick=+el.dataset.v;G.pick=pick;const t=G.seq[G.i];const ok=t.opts[pick]===t.name;hit(ok);G.fb=ok?'good':'bad';
+  if(ok){G.fbText='认对了！这是「'+t.name+'」。接下来：它的寓意是？';G.next=()=>{G.lock=false;G.pick=null;G.fbText='';G.phase=1;G.mopts=shuffle([t.mean,...shuffle(ALL_MEANINGS.filter(m=>m!==t.mean)).slice(0,2)]);render()};after(true)}
+  else{(G.hist=G.hist||[])[G.i]=false;markWrong('p:'+t.name,{type:'p',cls:t.cls,text:t.name,ans:t.mean});G.fbText='不对，这是「'+t.name+'」。再看一眼图：'+t.mean;G.next=()=>nextRound(10);after(false)}}
+ else if(act==='mean'){if(G.lock||G.pick!==null)return;G.lock=true;const pick=+el.dataset.v;G.pick=pick;const t=G.seq[G.i];const ok=G.mopts[pick]===t.mean;hit(ok);(G.hist=G.hist||[])[G.i]=ok;if(ok)G.ok++;markWrong('p:'+t.name,ok?null:{type:'p',cls:t.cls,text:t.name,ans:t.mean});G.fb=ok?'good':'bad';G.fbText=(ok?'完全正确！':'可惜，「'+t.name+'」的寓意是：')+t.mean;G.next=()=>nextRound(10);after(ok)}
+ else if(act==='back-ch'){S.view=(G&&G.fromGallery)?'gallery':'chapter';render()}
+});
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
